@@ -8,11 +8,11 @@ Each preset can use any provider and model in your current DSH model catalog. Th
 
 ## Interface
 
-- **New conversations with no messages:** three large cards above the composer show each preset's name, model, and reasoning effort. Configuration can expand inline.
-- **Conversations with messages:** compact buttons appear beside the model / step information bar at the bottom and collapse into a single dropdown when space is limited. The configuration entry opens the plugin settings page to keep the conversation area clear.
-- **Current selection:** matching presets show a selected state. Unavailable configurations show a notice and cannot be applied.
+- **New conversations with no messages:** three small horizontal cards above the composer show each preset's name, model, and reasoning effort. Configuration can expand inline.
+- **Conversations with messages:** a single current-model pill sits beside the model / step information bar. Click it to reveal three horizontal preset cards; choosing one closes the panel. Narrow windows prioritize the current model's name.
+- **Current selection:** the matching card has a highlighted border, background, and check mark. Unavailable presets cannot be applied. The panel supports arrow keys, Home / End, Escape, and closing on outside clicks.
 
-### Preset cards in a new conversation
+### Preset entry example (original screenshot)
 
 ![Fast, Balanced, and Deep preset cards above the composer in an empty conversation](docs/screenshots/preset-cards.png)
 
@@ -20,7 +20,7 @@ Each preset can use any provider and model in your current DSH model catalog. Th
 
 ![Configuration form for choosing each preset's model provider, model, and reasoning effort](docs/screenshots/preset-settings.png)
 
-> Models in both screenshots are examples configured by a user. They are not the plugin defaults or models bundled with this plugin. Your available choices depend on the providers and accounts configured in DSH.
+> These user-provided screenshots show an earlier version. The current preset entry uses small horizontal cards and a current-model pill. Models in the screenshots are user-configured examples, not the plugin defaults or bundled models. Your available choices depend on the providers and accounts configured in DSH.
 
 ## Installation
 
@@ -47,7 +47,7 @@ In DSH's **Plugins → Add plugin**, select the clone's **absolute local directo
 
 ## Configuration and usage
 
-1. Open **Plugins → Installed plugins → Quick model pick**. In an empty conversation, you can also choose **Choose models** below the cards.
+1. Open **Plugins → Installed plugins → Quick model pick**. In an empty conversation, you can also choose **Choose models** below the cards. In an existing conversation, click the current-model pill and choose **Manage presets**.
 2. Choose a model for each preset. Model options include the provider, so models with the same name remain distinguishable.
 3. Select a reasoning effort supported by that model, then click **Save**.
 4. Return to a conversation and apply a preset using its button or shortcut.

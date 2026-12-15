@@ -16,6 +16,9 @@ window.__ModuleLoader__.load({
     const copy = {
       en: {
         title: 'Model presets',
+        compactTitle: 'Presets',
+        menuTitle: 'Choose a preset',
+        manage: 'Manage presets',
         fast: 'Fast',
         balanced: 'Balanced',
         deep: 'Deep',
@@ -49,6 +52,9 @@ window.__ModuleLoader__.load({
       },
       zh: {
         title: '模型预设',
+        compactTitle: '预设',
+        menuTitle: '选择模型预设',
+        manage: '管理预设',
         fast: '快速',
         balanced: '均衡',
         deep: '深入',
@@ -86,15 +92,17 @@ window.__ModuleLoader__.load({
       '.qmp{box-sizing:border-box;width:calc(100% - 2 * var(--dsh-composer-side-clearance));max-width:var(--dsh-composer-card-max-width);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0 10px;color:var(--dsw-alias-label-primary);font:inherit}',
       '.qmp-page{color:var(--dsw-alias-label-primary);font:inherit;display:flex;flex-direction:column;gap:10px}',
       '.qmp-heading{margin:0;font-size:12px;line-height:16px;color:var(--dsw-alias-label-secondary)}',
-      '.qmp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}',
+      '.qmp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}',
       '.qmp-choice,.qmp-config,.qmp-save{margin:0;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;cursor:pointer}',
-      '.qmp-choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:112px;max-width:220px;flex:1 1 112px;padding:8px 12px;text-align:left}',
+      '.qmp-choice{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:54px;width:100%;padding:8px 10px;border-radius:12px;text-align:left;transition:background 140ms ease,border-color 140ms ease}',
       '.qmp-choice:hover:not(:disabled),.qmp-config:hover,.qmp-save:hover{background:var(--dsw-alias-interactive-bg-hover)}',
       '.qmp-choice:focus-visible,.qmp-config:focus-visible,.qmp-save:focus-visible,.qmp-field select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
-      '.qmp-choice.is-selected{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-interactive-bg-active)}',
+      '.qmp-choice.is-selected{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 50%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-layer-1))}',
       '.qmp-choice:disabled,.qmp-save:disabled,.qmp-field select:disabled{cursor:default;opacity:.55}',
-      '.qmp-name{font-size:13px;line-height:18px}',
-      '.qmp-meta{font-size:11px;line-height:14px;color:var(--dsw-alias-label-secondary)}',
+      '.qmp-name{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;line-height:17px;font-weight:550}',
+      '.qmp-banner-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.qmp-card-check{margin-left:auto;color:var(--dsw-alias-brand-primary)}',
+      '.qmp-meta{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:14px;color:var(--dsw-alias-label-secondary)}',
       '.qmp-note,.qmp-error{margin:0;font-size:12px;line-height:16px}',
       '.qmp-note{color:var(--dsw-alias-label-tertiary)}',
       '.qmp-error{color:var(--dsw-alias-state-error-primary)}',
@@ -106,17 +114,46 @@ window.__ModuleLoader__.load({
       '.qmp-field select{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px}',
       '.qmp-actions{display:flex;justify-content:flex-end}',
       '.qmp-compact{container-type:inline-size;container-name:qmpcompact;box-sizing:border-box;display:flex;align-items:center;flex:0 1 176px;min-width:40px;max-width:176px;color:var(--dsw-alias-label-secondary);font:inherit}',
-      '.qmp-mini-row{display:flex;align-items:center;gap:2px;min-width:0;width:100%}',
-      '.qmp-mini-choice,.qmp-mini-config,.qmp-mini-error{box-sizing:border-box;flex:0 0 auto;min-height:22px;margin:0;padding:1px 5px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;font:inherit;font-size:12px;line-height:18px;white-space:nowrap;cursor:pointer}',
-      '.qmp-mini-choice:hover:not(:disabled),.qmp-mini-config:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}',
-      '.qmp-mini-choice.is-selected{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}',
-      '.qmp-mini-choice:disabled,.qmp-mini-config:disabled{opacity:.5;cursor:default}',
-      '.qmp-mini-config{font-size:16px;padding-inline:4px}',
-      '.qmp-mini-error{padding-inline:4px;color:var(--dsw-alias-state-error-primary)}',
-      '.qmp-mini-choice:focus-visible,.qmp-mini-config:focus-visible,.qmp-mini-select:focus-visible,.qmp-mini-error:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}',
-      '.qmp-mini-select{box-sizing:border-box;display:none;min-width:0;width:100%;max-width:100%;min-height:22px;padding:1px 2px;border:1px solid var(--dsw-alias-border-l2);border-radius:5px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:18px;text-overflow:ellipsis}',
+      '.qmp-menu-button{anchor-name:var(--qmp-anchor);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;margin:0;border-radius:999px;color:inherit;font:inherit;font-size:11px;font-weight:500;line-height:20px;white-space:nowrap;cursor:pointer;transition:background 140ms ease,color 140ms ease,border-color 140ms ease}',
+      '.qmp-menu-button:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
+      '.qmp-pill{flex:1 1 auto;gap:5px;width:100%;height:26px;padding:0 7px;border:1px solid var(--dsw-alias-border-l1);background:linear-gradient(180deg,var(--dsw-alias-bg-layer-2),var(--dsw-alias-bg-layer-1))}',
+      '.qmp-pill.is-selected{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,var(--dsw-alias-border-l1))}',
+      '.qmp-pill-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}',
+      '.qmp-pill-effort{flex:0 1 auto;min-width:0;max-width:48px;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--dsw-alias-label-secondary);opacity:.75}',
+      '.qmp-glyph{flex:0 0 auto;display:block}',
+      '.qmp-chevron{transition:transform 140ms ease}',
+      '.qmp-menu-button[aria-expanded="true"] .qmp-chevron{transform:rotate(180deg)}',
+      '.qmp-has-error{color:var(--dsw-alias-state-error-primary)}',
+      '.qmp-menu-button:focus-visible,.qmp-menu-item:focus-visible,.qmp-menu-action:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
+      '.qmp-popover{box-sizing:border-box;position:fixed;position-anchor:var(--qmp-anchor);top:max(12px,var(--dsh-frame-overlay-top,12px));left:12px;right:anchor(right);bottom:calc(anchor(top) + 9px);align-self:safe end;justify-self:safe end;margin:0;z-index:1100;display:flex;flex-direction:column;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;padding:7px;border:1px solid var(--dsw-alias-border-l2);border-radius:16px;background:color-mix(in srgb,var(--dsw-alias-bg-overlay) 96%,transparent);backdrop-filter:blur(18px);color:var(--dsw-alias-label-primary);font:inherit;box-shadow:0 12px 38px color-mix(in srgb,var(--dsw-alias-label-primary) 13%,transparent);animation:qmp-reveal 140ms ease-out;transform-origin:bottom right}',
+      '.qmp-popover:focus{outline:none}',
+      '.qmp-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 10px}',
+      '.qmp-menu-heading strong{display:block;font-size:12px;line-height:18px;font-weight:600}',
+      '.qmp-menu-mark{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2)}',
+      '.qmp-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 2px}',
+      '.qmp-menu-item{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;width:100%;margin:0;padding:10px 9px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background 120ms ease,border-color 120ms ease}',
+      '.qmp-menu-item:hover:not(:disabled),.qmp-menu-item:focus-visible{background:var(--dsw-alias-interactive-bg-hover)}',
+      '.qmp-menu-item[aria-checked="true"]{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 23%,transparent);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-overlay))}',
+      '.qmp-menu-item:disabled{opacity:.45;cursor:default}',
+      '.qmp-menu-icon{display:flex;align-items:center;justify-content:center;flex:0 0 22px;height:22px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}',
+      '.qmp-menu-item[aria-checked="true"] .qmp-menu-icon{color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-layer-1))}',
+      '.qmp-menu-title{display:flex;align-items:center;gap:5px;min-width:0;width:100%;font-size:11px;line-height:18px;font-weight:550}',
+      '.qmp-menu-details{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-size:10px;line-height:16px}',
+      '.qmp-menu-check{margin-left:auto;flex:0 0 12px;color:var(--dsw-alias-brand-primary)}',
+      '.qmp-effort-tag{box-sizing:border-box;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 5px;border-radius:5px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:9px;line-height:14px}',
+      '.qmp-menu-divider{height:1px;background:var(--dsw-alias-border-l1);margin:7px 5px}',
+      '.qmp-menu-action{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:11px;line-height:18px;text-align:left;cursor:pointer}',
+      '.qmp-menu-action:hover:not(:disabled),.qmp-menu-action:focus-visible{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}',
+      '.qmp-menu-action:disabled{opacity:.45;cursor:default}',
+      '.qmp-menu-error{padding:6px 9px;margin:2px 0;color:var(--dsw-alias-state-error-primary);font-size:11px;line-height:16px;overflow-wrap:anywhere}',
+      '.qmp-spinner{animation:qmp-spin 900ms linear infinite}',
       '.qmp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}',
-      '@container qmpcompact (max-width:160px){.qmp-mini-row{display:none}.qmp-mini-select{display:block}}',
+      '@container qmpcompact (max-width:130px){.qmp-pill-effort{display:none}}',
+      '@container qmpcompact (max-width:72px){.qmp-pill-label,.qmp-pill-effort{display:none}.qmp-pill{justify-content:center;padding-inline:4px}}',
+      '@media(max-width:360px){.qmp-menu-icon{display:none}}',
+      '@keyframes qmp-reveal{from{opacity:0;transform:translateY(5px) scale(.985)}to{opacity:1;transform:none}}',
+      '@keyframes qmp-spin{to{transform:rotate(360deg)}}',
+      '@media(prefers-reduced-motion:reduce){.qmp-popover,.qmp-spinner{animation:none}.qmp-choice,.qmp-menu-button,.qmp-chevron,.qmp-menu-item{transition:none}}',
     ].join('');
 
     const listeners = new Set();
@@ -286,6 +323,25 @@ window.__ModuleLoader__.load({
       return blank === true ? 'cards' : blank === false ? 'compact' : null;
     }
 
+    function nextEnabledIndex(enabled, current, key) {
+      const available = enabled.flatMap((value, index) => value ? [index] : []);
+      if (!available.length) return -1;
+      if (key === 'Home') return available[0];
+      if (key === 'End') return available[available.length - 1];
+      const position = available.indexOf(current);
+      if (position < 0) return key === 'ArrowUp' || key === 'ArrowLeft' ? available[available.length - 1] : available[0];
+      return available[(position + (key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1) + available.length) % available.length];
+    }
+
+    function currentChoiceView(groups, current, fallback) {
+      const model = groups.find(group => group.id === current?.provider)?.models.find(item => item.id === current?.model);
+      const effortId = current?.reasoningEffort ?? model?.reasoning?.defaultEffort;
+      return {
+        modelName: model?.name || current?.model || fallback,
+        effortName: effortOptions(model || {}).find(effort => effort.id === effortId)?.name || effortId || '',
+      };
+    }
+
     function Picker(props) {
       const sessionId = props.sessionId;
       React.useSyncExternalStore(
@@ -360,7 +416,7 @@ window.__ModuleLoader__.load({
       const operationError = feedback.sessionId === sessionId ? feedback.error : null;
       const visibleError = operationError || error || snapshot?.error;
 
-      const buttons = chosen.map(preset => {
+      const buttons = props.compact ? null : chosen.map(preset => {
         const resolved = loading ? null : preferGroup(groups, preset);
         const effort = resolved && (resolved.model.reasoning?.efforts || []).find(item => item.id === preset.effort);
         const ready = Boolean(choiceOf(groups, preset)) && !loading;
@@ -371,7 +427,7 @@ window.__ModuleLoader__.load({
         const comboText = combo && combo.length ? combo.join('') : '';
         const meta = loading
           ? label('loading')
-          : (ready ? modelName + ' · ' + effortName + (comboText ? ' · ' + comboText : '') : label('unavailable'));
+          : (ready ? modelName + ' · ' + effortName : label('unavailable'));
         return h('button', {
           key: preset.id,
           type: 'button',
@@ -379,14 +435,16 @@ window.__ModuleLoader__.load({
           'aria-pressed': pressed ? 'true' : 'false',
           'aria-keyshortcuts': (keys.find(row => row.id === 'quick-model.' + preset.id) || {}).aria,
           disabled: !ready || selecting,
-          title: meta,
+          title: meta + (comboText ? ' · ' + comboText : ''),
           onClick: () => {
             choose(preset, ready ? resolved : null).catch(reason => {
               setError(reason instanceof Error ? reason.message : String(reason));
             });
           },
-        }, h('span', { className: props.compact ? undefined : 'qmp-name' }, label(preset.label)),
-        props.compact ? null : h('span', { className: 'qmp-meta' }, meta));
+        }, h('span', { className: 'qmp-name' }, h(Glyph, { name: preset.id, size: 13 }),
+          h('span', { className: 'qmp-banner-label' }, label(preset.label)),
+          pressed ? h(Glyph, { name: 'check', size: 13, className: 'qmp-card-check' }) : null),
+        h('span', { className: 'qmp-meta' }, meta));
       });
 
       function retryFailed() {
@@ -406,47 +464,13 @@ window.__ModuleLoader__.load({
       }
 
       if (props.compact) {
-        const currentPreset = chosen.find(preset => sameChoice(current, preset, preferGroup(groups, preset)));
-        const compactError = visibleError || shortcutState.error;
-        const summary = currentPreset
-          ? label(currentPreset.label) + ' · ' + (preferGroup(groups, currentPreset)?.model.name || currentPreset.model) + ' · ' + (currentPreset.effort || label('defaultEffort'))
-          : label('title');
-        return h('div', { className: 'qmp-compact', role: 'group', 'aria-label': label('title') },
-          h('style', null, CSS),
-          h('div', { className: 'qmp-mini-row' }, visibleError ? h('button', {
-            type: 'button', className: 'qmp-mini-choice qmp-mini-error',
-            title: visibleError, 'aria-label': label(operationError ? 'retrySelection' : 'reloadModels'),
-            disabled: loading || selecting, onClick: retryFailed,
-          }, label('retry')) : buttons,
-            h('button', {
-              type: 'button', className: 'qmp-mini-config' + (shortcutState.error ? ' qmp-mini-error' : ''),
-              title: shortcutState.error ? shortcutState.error + ' · ' + label('configure') : label('configure'),
-              'aria-label': shortcutState.error ? label('configure') + ' · ' + shortcutState.error : label('configure'), disabled: !navigation,
-              onClick: () => navigation?.openBundle('@local/quick-model'),
-            }, shortcutState.error ? '!' : '⋯'),
-          ),
-          h('select', {
-            className: 'qmp-mini-select', value: currentPreset?.id || '',
-            title: compactError || summary, 'aria-label': label('title'),
-            onChange: event => {
-              const value = event.currentTarget.value;
-              event.currentTarget.value = currentPreset?.id || '';
-              if (value === 'configure') navigation?.openBundle('@local/quick-model');
-              else if (value === 'retry') retryFailed();
-              else {
-                const preset = chosen.find(item => item.id === value);
-                if (preset) void choose(preset, preferGroup(groups, preset));
-              }
-            },
-          },
-          h('option', { value: '', disabled: true }, label('title')),
-          chosen.map(preset => h('option', {
-            key: preset.id, value: preset.id, disabled: loading || selecting || !choiceOf(groups, preset),
-          }, label(preset.label))),
-          visibleError ? h('option', { value: 'retry', disabled: loading || selecting }, label(operationError ? 'retrySelection' : 'reloadModels')) : null,
-          h('option', { value: 'configure', disabled: !navigation }, label('configure'))),
-          compactError ? h('span', { className: 'qmp-sr', role: 'alert' }, compactError) : null,
-        );
+        return h(CompactPicker, {
+          ...props, chosen, groups, keys, current, loading, selecting, navigation,
+          error: visibleError || shortcutState.error,
+          canRetry: Boolean(visibleError && directory),
+          retryLabel: label(operationError ? 'retrySelection' : 'reloadModels'),
+          onRetry: retryFailed, onChoose: choose,
+        });
       }
 
       return h('div', { className: 'qmp', role: 'group', 'aria-label': label('title') },
@@ -473,6 +497,183 @@ window.__ModuleLoader__.load({
           type: 'button', className: 'qmp-config', onClick: retryFailed,
         }, label(operationError ? 'retrySelection' : 'reloadModels')) : null,
         shortcutState.error ? h('p', { className: 'qmp-error', role: 'alert' }, label('shortcutsFailed') + shortcutState.error) : null,
+      );
+    }
+
+    function Glyph({ name, size = 14, className = '' }) {
+      const paths = {
+        fast: 'M13 2 4 14h7l-1 8 10-13h-7l1-7Z',
+        balanced: 'M4 7h16M4 17h16M8 4v6m8 4v6',
+        deep: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 4v2',
+        presets: 'M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-6 3v4',
+        chevron: 'm6 9 6 6 6-6',
+        check: 'm5 12 4 4L19 6',
+        settings: 'M4 7h16M4 17h16M8 4v6m8 4v6',
+        retry: 'M20 7v5h-5M4.8 8a8 8 0 0 1 13-3L20 8M4 17a8 8 0 0 0 13 3',
+        spinner: 'M12 3a9 9 0 1 1-9 9',
+      };
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round',
+        className: 'qmp-glyph ' + className, 'aria-hidden': true, focusable: 'false',
+      }, h('path', { d: paths[name] || paths.presets }));
+    }
+
+    function CompactPicker(props) {
+      const Portal = props.useDocumentPortal();
+      const [expanded, setExpanded] = React.useState(false);
+      const rootRef = React.useRef(null);
+      const triggerRef = React.useRef(null);
+      const menuRef = React.useRef(null);
+      const focusIntent = React.useRef('selected');
+      const id = React.useId();
+      const menuId = id + '-presets';
+      const anchorStyle = { '--qmp-anchor': '--qmp-' + id.replace(/[^a-zA-Z0-9_-]/g, '') };
+      const t = props.t;
+      const items = props.chosen.map(preset => {
+        const resolved = preferGroup(props.groups, preset);
+        const effort = resolved && effortOptions(resolved.model).find(level => level.id === preset.effort);
+        const shortcut = props.keys.find(row => row.id === 'quick-model.' + preset.id);
+        const modelName = resolved?.model.name || preset.model;
+        const effortName = effort?.name || preset.effort || t('defaultEffort');
+        const ready = !props.loading && Boolean(choiceOf(props.groups, preset));
+        return {
+          preset, resolved, ready,
+          selected: sameChoice(props.current, preset, resolved),
+          label: t(preset.label),
+          detail: props.loading ? t('loading') : modelName + ' · ' + (ready ? effortName : t('unavailable')),
+          modelName, effortName,
+          shortcut: shortcut?.keys.join('') || '', aria: shortcut?.aria,
+        };
+      });
+      const selected = items.find(item => item.selected);
+      const currentView = currentChoiceView(props.groups, props.current, t('compactTitle'));
+      const displayedModel = currentView.modelName;
+      const displayedEffort = currentView.effortName;
+
+      const closeMenu = React.useCallback(restoreFocus => {
+        setExpanded(false);
+        if (restoreFocus) {
+          if (triggerRef.current?.isConnected) triggerRef.current.focus({ preventScroll: true });
+        }
+      }, []);
+
+      React.useLayoutEffect(() => {
+        if (!expanded || !menuRef.current) return;
+        const menu = menuRef.current;
+        const available = [...menu.querySelectorAll('[role="menuitemradio"], [role="menuitem"]')].filter(node => !node.disabled);
+        const checked = available.find(node => node.getAttribute('aria-checked') === 'true');
+        const target = focusIntent.current === 'last' ? available[available.length - 1]
+          : focusIntent.current === 'first' ? available[0] : checked || available[0];
+        (target || menu).focus({ preventScroll: true });
+      }, [expanded]);
+
+      React.useEffect(() => {
+        if (!expanded) return undefined;
+        const doc = rootRef.current?.ownerDocument;
+        if (!doc) return undefined;
+        const outside = event => {
+          if (rootRef.current?.contains(event.target) || menuRef.current?.contains(event.target)) return;
+          closeMenu(false);
+        };
+        const blur = () => closeMenu(false);
+        doc.addEventListener('pointerdown', outside, true);
+        doc.addEventListener('focusin', outside);
+        doc.defaultView?.addEventListener('blur', blur);
+        return () => {
+          doc.removeEventListener('pointerdown', outside, true);
+          doc.removeEventListener('focusin', outside);
+          doc.defaultView?.removeEventListener('blur', blur);
+        };
+      }, [expanded, closeMenu]);
+
+      function openMenu(intent = 'selected') {
+        focusIntent.current = intent;
+        setExpanded(true);
+      }
+
+      function triggerKeyDown(event) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          event.stopPropagation();
+          openMenu(event.key === 'ArrowUp' ? 'last' : 'first');
+        } else if (event.key === 'Escape' && expanded) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeMenu(true);
+        }
+      }
+
+      function menuKeyDown(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          closeMenu(true);
+        } else if (event.key === 'Tab') {
+          // Restore the trigger before the browser's normal Tab navigation.
+          closeMenu(true);
+        } else if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+          event.preventDefault();
+          event.stopPropagation();
+          const nodes = [...menuRef.current.querySelectorAll('[role="menuitemradio"], [role="menuitem"]')];
+          const active = menuRef.current.ownerDocument.activeElement;
+          const index = nextEnabledIndex(nodes.map(node => !node.disabled), nodes.indexOf(active), event.key);
+          nodes[index]?.focus({ preventScroll: true });
+        }
+      }
+
+      function apply(item) {
+        if (!item.ready || props.selecting) return;
+        closeMenu(true);
+        void props.onChoose(item.preset, item.resolved);
+      }
+
+      const triggerProps = {
+        type: 'button', style: anchorStyle, 'aria-haspopup': 'menu', 'aria-expanded': expanded,
+        'aria-controls': expanded ? menuId : undefined, 'aria-busy': props.selecting,
+        onKeyDown: triggerKeyDown, onClick: () => expanded ? closeMenu(true) : openMenu(),
+      };
+      return h('div', { ref: rootRef, className: 'qmp-compact', role: 'group', 'aria-label': t('title') },
+        h('style', null, CSS),
+        h('button', {
+          ...triggerProps, ref: triggerRef,
+          className: 'qmp-menu-button qmp-pill' + (selected ? ' is-selected' : '') + (props.error ? ' qmp-has-error' : ''),
+          title: props.error || [selected?.label, displayedModel, displayedEffort].filter(Boolean).join(' · '),
+          'aria-label': t('menuTitle') + ' · ' + displayedModel + (displayedEffort ? ' · ' + displayedEffort : ''),
+        }, h(Glyph, { name: selected?.preset.id || 'presets', size: 13 }),
+        h('span', { className: 'qmp-pill-label' }, displayedModel),
+        displayedEffort ? h('span', { className: 'qmp-pill-effort' }, displayedEffort) : null,
+        h(Glyph, { name: props.selecting ? 'spinner' : 'chevron', size: 11, className: props.selecting ? 'qmp-spinner' : 'qmp-chevron' })),
+        expanded ? h(Portal, null, h('div', {
+          ref: menuRef, id: menuId, className: 'qmp-popover', style: anchorStyle,
+          role: 'menu', tabIndex: -1, 'aria-label': t('menuTitle'), 'aria-busy': props.loading || props.selecting,
+          onKeyDown: menuKeyDown,
+        },
+        h('div', { className: 'qmp-menu-heading', role: 'presentation' },
+          h('strong', null, t('menuTitle')),
+          h('span', { className: 'qmp-menu-mark' }, h(Glyph, { name: 'presets' }))),
+        h('div', { className: 'qmp-menu-grid', role: 'group', 'aria-label': t('title') }, items.map(item => h('button', {
+          key: item.preset.id, type: 'button', role: 'menuitemradio', tabIndex: -1,
+          className: 'qmp-menu-item', 'aria-checked': item.selected, 'aria-keyshortcuts': item.aria,
+          title: item.detail + (item.shortcut ? ' · ' + item.shortcut : ''), disabled: !item.ready || props.selecting, onClick: () => apply(item),
+        }, h('span', { className: 'qmp-menu-title' },
+          h('span', { className: 'qmp-menu-icon' }, h(Glyph, { name: item.preset.id, size: 13 })),
+          h('span', { className: 'qmp-banner-label' }, item.label),
+          h('span', { className: 'qmp-menu-check' }, item.selected ? h(Glyph, { name: 'check', size: 12 }) : null)),
+        h('span', { className: 'qmp-menu-details' }, props.loading ? t('loading') : item.modelName),
+        h('span', { className: 'qmp-effort-tag' }, item.ready ? item.effortName : t('unavailable'))))),
+        props.error ? h('p', { className: 'qmp-menu-error', role: 'alert' }, props.error) : null,
+        props.canRetry ? h('button', {
+          type: 'button', role: 'menuitem', tabIndex: -1, className: 'qmp-menu-action',
+          disabled: props.loading || props.selecting, onClick: () => { closeMenu(true); props.onRetry(); },
+        }, h(Glyph, { name: 'retry' }), props.retryLabel) : null,
+        h('div', { className: 'qmp-menu-divider', role: 'separator' }),
+        h('button', {
+          type: 'button', role: 'menuitem', tabIndex: -1, className: 'qmp-menu-action', disabled: !props.navigation,
+          onClick: () => { closeMenu(false); props.navigation?.openBundle('@local/quick-model'); },
+        }, h(Glyph, { name: 'settings' }), t('manage')),
+        )) : null,
+        props.error && !expanded ? h('span', { className: 'qmp-sr', role: 'alert' }, props.error) : null,
       );
     }
 
@@ -742,7 +943,7 @@ window.__ModuleLoader__.load({
           sub.slots.inject('conversation.composer.dock', () => sub.slots.register({
             name: 'conversation.composer.dock', id: 'quick-model-compact', order: 2, label: () => t('title'),
           }, function QuickModelCompact(props) {
-            return h(PresetEntry, { ...configProps, sessionId: props.sessionId, useSession: props.useSession, directories: sub.modelDirectories, compact: true });
+            return h(PresetEntry, { ...configProps, sessionId: props.sessionId, useSession: props.useSession, useDocumentPortal: props.useDocumentPortal, directories: sub.modelDirectories, compact: true });
           }));
         });
 

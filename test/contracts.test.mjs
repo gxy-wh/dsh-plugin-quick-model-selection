@@ -28,7 +28,7 @@ function domain({ stored = null, rejectWrite = false } = {}) {
     section('    function createStore', '    function sameChoice'),
     section('    function shortcutDefaults', '    function Picker'),
     section('    function registerShortcuts', "    return {\n      inject:"),
-    '({ getPresets, savePresets, subscribePresets, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, registerShortcuts })',
+    '({ getPresets, savePresets, subscribePresets, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, nextEnabledIndex, currentChoiceView, registerShortcuts })',
   ].join('\n');
   return vm.runInNewContext(code, { localStorage: storage });
 }
@@ -112,6 +112,49 @@ test('an unresolved session does not show both preset surfaces', () => {
   const api = domain();
   assert.equal(api.presetSurface(undefined), null);
   assert.equal(api.presetSurface(null), null);
+});
+
+test('banner keyboard navigation skips disabled options and wraps horizontally', () => {
+  const api = domain();
+  const enabled = [true, false, true, true];
+  assert.equal(api.nextEnabledIndex(enabled, 0, 'ArrowRight'), 2);
+  assert.equal(api.nextEnabledIndex(enabled, 3, 'ArrowRight'), 0);
+  assert.equal(api.nextEnabledIndex(enabled, 0, 'ArrowLeft'), 3);
+});
+
+test('menu navigation handles a disabled current item, Home, and End', () => {
+  const api = domain();
+  const enabled = [false, true, false, true];
+  assert.equal(api.nextEnabledIndex(enabled, 0, 'ArrowDown'), 1);
+  assert.equal(api.nextEnabledIndex(enabled, -1, 'ArrowUp'), 3);
+  assert.equal(api.nextEnabledIndex(enabled, 3, 'Home'), 1);
+  assert.equal(api.nextEnabledIndex(enabled, 1, 'End'), 3);
+});
+
+test('menu with no enabled controls has no invalid focus target', () => {
+  const api = domain();
+  assert.equal(api.nextEnabledIndex([], -1, 'ArrowDown'), -1);
+  assert.equal(api.nextEnabledIndex([false, false], 0, 'ArrowRight'), -1);
+});
+
+test('the current-selection capsule shows the provider model and its default effort', () => {
+  const api = domain();
+  const catalog = [{ id: 'account', models: [{ id: 'model', name: 'Astra', reasoning: {
+    defaultEffort: 'high', efforts: [{ id: 'high', name: 'High' }, { id: 'max', name: 'Maximum' }],
+  } }] }];
+  assert.deepEqual(copy(api.currentChoiceView(catalog, { provider: 'account', model: 'model' }, 'Presets')), {
+    modelName: 'Astra', effortName: 'High',
+  });
+  assert.equal(api.currentChoiceView(catalog, { provider: 'account', model: 'model', reasoningEffort: 'max' }, 'Presets').effortName, 'Maximum');
+});
+
+test('the capsule never substitutes another provider when its current model is unavailable', () => {
+  const api = domain();
+  const catalog = [{ id: 'other', models: [{ id: 'model', name: 'Other provider model' }] }];
+  assert.deepEqual(copy(api.currentChoiceView(catalog, { provider: 'offline', model: 'model', reasoningEffort: 'high' }, 'Presets')), {
+    modelName: 'model', effortName: 'high',
+  });
+  assert.deepEqual(copy(api.currentChoiceView(catalog, null, 'Presets')), { modelName: 'Presets', effortName: '' });
 });
 
 test('models with no reasoning metadata omit the effort field', () => {
