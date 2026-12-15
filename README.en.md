@@ -2,9 +2,11 @@
 
 [简体中文](README.md)
 
-Three configurable model presets for DeepSeek Harness (DSH): **Fast / Balanced / Deep**. Apply a provider, model, and reasoning effort to the current conversation with a click or a keyboard shortcut.
+With several models available, switching takes a few steps: open the model list, find the model you want, then choose its reasoning effort. Switching back and forth means repeating those clicks.
 
-Each preset can use any provider and model in your current DSH model catalog. The names are convenient labels that you can configure for your own work. Buttons and shortcuts share the same selection operation. After a successful selection, DSH also saves it as the default for subsequent new conversations.
+This plugin adds three presets to DeepSeek Harness (DSH): **Fast / Balanced / Deep**. Set up your usual model and reasoning combinations once, then apply them with a preset button or keyboard shortcut. It saves a few repeated steps.
+
+Each preset can use any provider and model in your current DSH catalog. Configure them however you like. During a conversation, only the current model appears in the footer; open it when you want to switch. After a successful selection, DSH also saves it as the default for subsequent new conversations.
 
 ## Interface
 
@@ -12,15 +14,19 @@ Each preset can use any provider and model in your current DSH model catalog. Th
 - **Conversations with messages:** a single current-model pill sits beside the model / step information bar. Click it to reveal three horizontal preset cards; choosing one closes the panel. Narrow windows prioritize the current model's name.
 - **Current selection:** the matching card has a highlighted border, background, and check mark. Unavailable presets cannot be applied. The panel supports arrow keys, Home / End, Escape, and closing on outside clicks.
 
-### Preset entry example (original screenshot)
+### Conversation footer: only the current model
 
-![Fast, Balanced, and Deep preset cards above the composer in an empty conversation](docs/screenshots/preset-cards.png)
+![Current-model pill beside the step count and usage information in the conversation footer](docs/screenshots/current-model-pill.png)
+
+### Click to open: three presets with the current choice highlighted
+
+![Horizontal Fast, Balanced, and Deep preset cards, with Balanced highlighted and checked](docs/screenshots/preset-cards.png)
 
 ### Preset configuration
 
 ![Configuration form for choosing each preset's model provider, model, and reasoning effort](docs/screenshots/preset-settings.png)
 
-> These user-provided screenshots show an earlier version. The current preset entry uses small horizontal cards and a current-model pill. Models in the screenshots are user-configured examples, not the plugin defaults or bundled models. Your available choices depend on the providers and accounts configured in DSH.
+> Models in the screenshots are user-configured examples, not the plugin defaults or bundled models. Your available choices depend on the providers and accounts configured in DSH.
 
 ## Installation
 
