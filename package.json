@@ -1,0 +1,51 @@
+{
+  "name": "@local/quick-model",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configurable model and reasoning presets for DeepSeek Harness, with a compact chat footer and keyboard shortcuts.",
+  "author": "gxy-wh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gxy-wh/dsh-plugin-quick-model-selection.git"
+  },
+  "homepage": "https://github.com/gxy-wh/dsh-plugin-quick-model-selection#readme",
+  "bugs": {
+    "url": "https://github.com/gxy-wh/dsh-plugin-quick-model-selection/issues"
+  },
+  "scripts": {
+    "check": "node --check client.js && node --check index.js",
+    "test": "node --test test/contracts.test.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+
+# Test output and package archives
+coverage/
+.nyc_output/
+*.log
+*.tgz
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

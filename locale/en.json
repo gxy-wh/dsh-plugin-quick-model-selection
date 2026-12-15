@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Quick model pick",
+    "description": "Configure a model and reasoning effort for Fast, Balanced, and Deep. New chats show three cards above the composer. Once messages exist, compact controls join the usage row below the composer and collapse into a dropdown when space is limited. Default shortcuts are Ctrl+Alt+1, 2, and 3; rebind them in Settings. Choose models in a new chat, ⋯ in the footer, or Plugins → Installed plugins → Quick model pick opens configuration. Selection updates the current session and DSH's default for later sessions; presets themselves stay in browser storage on this device and application origin. Unavailable providers are never silently replaced. Failed loads or selections can be retried. Disabling the plugin removes its controls and shortcuts while retaining the selected model."
+  }
+}

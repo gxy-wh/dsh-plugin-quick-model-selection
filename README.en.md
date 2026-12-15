@@ -1,0 +1,97 @@
+# Quick model selection
+
+[简体中文](README.md)
+
+Three configurable model presets for DeepSeek Harness (DSH): **Fast / Balanced / Deep**. Apply a provider, model, and reasoning effort to the current conversation with a click or a keyboard shortcut.
+
+Each preset can use any provider and model in your current DSH model catalog. The names are convenient labels that you can configure for your own work. Buttons and shortcuts share the same selection operation. After a successful selection, DSH also saves it as the default for subsequent new conversations.
+
+## Interface
+
+- **New conversations with no messages:** three large cards above the composer show each preset's name, model, and reasoning effort. Configuration can expand inline.
+- **Conversations with messages:** compact buttons appear beside the model / step information bar at the bottom and collapse into a single dropdown when space is limited. The configuration entry opens the plugin settings page to keep the conversation area clear.
+- **Current selection:** matching presets show a selected state. Unavailable configurations show a notice and cannot be applied.
+
+### Preset cards in a new conversation
+
+![Fast, Balanced, and Deep preset cards above the composer in an empty conversation](docs/screenshots/preset-cards.png)
+
+### Preset configuration
+
+![Configuration form for choosing each preset's model provider, model, and reasoning effort](docs/screenshots/preset-settings.png)
+
+> Models in both screenshots are examples configured by a user. They are not the plugin defaults or models bundled with this plugin. Your available choices depend on the providers and accounts configured in DSH.
+
+## Installation
+
+Declares compatibility with DSH `^0.3.0-rc.1`; tested with `0.3.0-rc.2`.
+
+### Install from GitHub
+
+1. In DSH, open **Plugins → Add plugin**.
+2. Enter this Git URL and install:
+
+   ```text
+   git+https://github.com/gxy-wh/dsh-plugin-quick-model-selection.git
+   ```
+
+3. Enable **Quick model pick**.
+
+### Install from a local directory
+
+```sh
+git clone https://github.com/gxy-wh/dsh-plugin-quick-model-selection.git
+```
+
+In DSH's **Plugins → Add plugin**, select the clone's **absolute local directory**, then enable the plugin. For example, on Windows use `C:\Projects\dsh-plugin-quick-model-selection`. No external dependencies or build step are required.
+
+## Configuration and usage
+
+1. Open **Plugins → Installed plugins → Quick model pick**. In an empty conversation, you can also choose **Choose models** below the cards.
+2. Choose a model for each preset. Model options include the provider, so models with the same name remain distinguishable.
+3. Select a reasoning effort supported by that model, then click **Save**.
+4. Return to a conversation and apply a preset using its button or shortcut.
+
+Saving preset configuration and applying a preset are separate operations. After saving, choose a preset to change the current conversation's model selection.
+
+The initial configuration is listed below. Availability depends on your current model catalog.
+
+| Preset | Model ID | Reasoning effort ID |
+| --- | --- | --- |
+| Fast | `deepseek-flash` | `low` |
+| Balanced | `deepseek-flash` | `high` |
+| Deep | `deepseek-v4-pro` | `max` |
+
+These defaults do not install models or add providers. If a model or reasoning effort is missing from your catalog, choose an available combination in the settings. Reasoning effort options depend on the provider and model. Models without adjustable reasoning effort use **Default**.
+
+## Keyboard shortcuts
+
+| Platform | Fast | Balanced | Deep |
+| --- | --- | --- | --- |
+| Windows desktop / Web | `Ctrl+Alt+1` | `Ctrl+Alt+2` | `Ctrl+Alt+3` |
+| macOS desktop / Web | `Cmd+Option+1` | `Cmd+Option+2` | `Cmd+Option+3` |
+| Linux desktop | `Ctrl+Alt+1` | `Ctrl+Alt+2` | `Ctrl+Alt+3` |
+| Linux Web | No default binding | No default binding | No default binding |
+
+To change the bindings, open **Settings → Keyboard shortcuts** and search for **model preset**. In the Chinese interface, search for **模型预设**.
+
+Shortcuts work while typing in the composer and apply to the currently displayed conversation. When another main panel, such as Plugins, is open, they do not change a conversation in the background.
+
+## Storage and availability
+
+- **Preset configuration** is stored in `localStorage` on the current device and application origin. It does not sync across devices or origins. Desktop, different browsers, and different Web addresses may have separate settings. Clearing this storage restores the initial presets.
+- **Conversation model selection** is saved through DSH's selection operation. After a successful selection, DSH uses it as the default for subsequent new conversations. This is separate from the three preset configurations stored locally by the plugin.
+- Once a provider is explicitly saved, an offline provider or unavailable model / reasoning effort will not silently switch the preset to another provider. Check your DSH account and provider settings, or reconfigure the preset.
+- You can retry model catalog failures. Use **Retry selection** after a selection failure, or **Reload models** after a model list failure.
+- Refreshing the configuration's model list keeps its controls and draft edits in place, with saving paused until refresh completes. A save failure displays an error and keeps the draft.
+
+## Development checks
+
+The plugin loads JavaScript modules directly and needs no external dependencies or build step. With Node.js installed, run from the repository directory:
+
+```sh
+npm test
+npm run check
+```
+
+`npm test` runs contract tests with the built-in Node.js test runner. `npm run check` checks the syntax of the client and Host entry points. Verify interface behavior and platform shortcuts in the corresponding DSH environment as well.
