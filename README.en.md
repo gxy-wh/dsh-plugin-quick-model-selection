@@ -54,7 +54,7 @@ In DSH's **Plugins → Add plugin**, select the clone's **absolute local directo
 ## Configuration and usage
 
 1. Open **Plugins → Installed plugins → Quick model pick**. In an empty conversation, you can also choose **Choose models** below the cards. In an existing conversation, click the current-model pill and choose **Manage presets**.
-2. Choose a model for each preset. Model options include the provider, so models with the same name remain distinguishable. Choose **Add preset** for another one, up to five. Added presets can be named or removed; Fast, Balanced, and Deep stay.
+2. Choose a model for each preset. Model options include the provider, so models with the same name remain distinguishable. Choose **Add preset** for another one, up to five. Every preset can be renamed. Drag the handle on the left to reorder it, or focus the handle and use the up and down arrow keys. Added presets can be removed; Fast, Balanced, and Deep stay.
 3. Select a reasoning effort supported by that model, then click **Save**. Additions and removals also take effect only after saving.
 4. Return to a conversation and apply a preset using its button or shortcut.
 
@@ -79,7 +79,7 @@ These defaults do not install models or add providers. If a model or reasoning e
 | Linux desktop | `Ctrl+Alt+1` | `Ctrl+Alt+2` | `Ctrl+Alt+3` |
 | Linux Web | No default binding | No default binding | No default binding |
 
-On platforms that have a default binding, the fourth and fifth presets use the same modifiers with `4` and `5` (for example, `Ctrl+Alt+4` and `Ctrl+Alt+5` on Windows). Linux Web still has no default binding. Those shortcuts are not registered until the presets exist. Removing a preset in the middle renumbers the remaining shortcuts to match the current order, from 1 through 5. Screenshots show the default three presets. Search Keyboard shortcuts for `model preset`, including added presets.
+On platforms that have a default binding, the fourth and fifth presets use the same modifiers with `4` and `5` (for example, `Ctrl+Alt+4` and `Ctrl+Alt+5` on Windows). Linux Web still has no default binding. Those shortcuts are not registered until the presets exist. Dragging a preset, or removing one in the middle, renumbers the shortcuts to match the current order, from 1 through 5. Screenshots show the default three presets. Search Keyboard shortcuts for `model preset`, including added presets.
 
 To change the bindings, open **Settings → Keyboard shortcuts** and search for **model preset**. In the Chinese interface, search for **模型预设**.
 

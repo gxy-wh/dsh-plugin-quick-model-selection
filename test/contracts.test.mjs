@@ -28,7 +28,7 @@ function domain({ stored = null, rejectWrite = false } = {}) {
     section('    function createStore', '    function sameChoice'),
     section('    function shortcutDefaults', '    function Picker'),
     section('    function registerShortcuts', "    return {\n      inject:"),
-    '({ getPresets, savePresets, loadPresets, subscribePresets, withAddedPreset, withoutPreset, presetTitle, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, nextEnabledIndex, selectedPresetIndex, currentChoiceView, registerShortcuts })',
+    '({ getPresets, savePresets, loadPresets, subscribePresets, withAddedPreset, withoutPreset, reorderPresets, presetTitle, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, nextEnabledIndex, selectedPresetIndex, currentChoiceView, registerShortcuts })',
   ].join('\n');
   return vm.runInNewContext(code, { localStorage: storage });
 }
@@ -404,6 +404,39 @@ test('stored presets above five and broken rows are reduced to the original thre
   assert.deepEqual(copy(loaded.map(item => item.id)), ['fast', 'balanced', 'deep', 'extra-1', 'extra-2']);
   assert.equal(loaded[3].name, 'A');
   assert.equal(loaded.find(item => item.id === 'balanced').name, undefined);
+});
+
+test('presets keep a dragged order and built-in presets can be renamed', () => {
+  const api = domain();
+  const harness = shortcutHarness(api);
+  const named = api.getPresets().map(item => (item.id === 'fast' ? { ...item, name: '  Sprint  ' } : item));
+  const moved = api.reorderPresets(named, 'deep', 0);
+  assert.deepEqual(copy(moved.map(item => item.id)), ['deep', 'fast', 'balanced']);
+  assert.deepEqual(copy(moved.map(item => item.code)), ['Digit1', 'Digit2', 'Digit3']);
+  api.savePresets(moved);
+  const loaded = api.loadPresets();
+  assert.equal(loaded[0].id, 'deep');
+  assert.equal(loaded.find(item => item.id === 'fast').name, 'Sprint');
+  assert.equal(api.presetTitle(loaded.find(item => item.id === 'fast'), 1, key => (key === 'fast' ? 'Fast' : key)), 'Sprint');
+  assert.equal(harness.commands.get('quick-model.deep').defaults['web:windows'].code, 'Digit1');
+  assert.equal(harness.commands.get('quick-model.fast').label(), 'Sprint');
+  assert.equal(api.reorderPresets(loaded, 'missing', 1).map(item => item.id).join(','), loaded.map(item => item.id).join(','));
+  harness.dispose();
+});
+
+test('a saved custom order is kept and extras beyond five are dropped from the end', () => {
+  const api = domain({ stored: JSON.stringify({ v: 2, items: [
+    { id: 'extra-1', model: 'm', effort: '', name: 'A' },
+    { id: 'deep', model: 'deepseek-v4-pro', effort: 'max', name: 'Think' },
+    { id: 'fast', model: 'plain-model', effort: '' },
+    { id: 'extra-2', model: 'm', effort: '' },
+    { id: 'balanced', model: 'deepseek-flash', effort: 'high' },
+    { id: 'extra-3', model: 'm', effort: '' },
+  ] }) });
+  const loaded = api.loadPresets();
+  assert.deepEqual(copy(loaded.map(item => item.id)), ['extra-1', 'deep', 'fast', 'extra-2', 'balanced']);
+  assert.equal(loaded.find(item => item.id === 'deep').name, 'Think');
+  assert.equal(loaded.find(item => item.id === 'balanced').code, 'Digit5');
 });
 
 test('only the first preset matching the current model counts as selected', () => {

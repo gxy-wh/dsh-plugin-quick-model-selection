@@ -1,6 +1,6 @@
 {
   "name": "@local/quick-model",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Configurable model and reasoning presets for DeepSeek Harness, with a compact chat footer and keyboard shortcuts.",

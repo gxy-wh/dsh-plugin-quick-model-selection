@@ -28,7 +28,9 @@ window.__ModuleLoader__.load({
         extraPreset: 'Preset {n}',
         shortcutExtra: 'Apply model preset {n}',
         maxPresets: 'Five presets is the maximum.',
-        keptDefaults: 'Fast, Balanced, and Deep stay. Added presets can be renamed or removed.',
+        keptDefaults: 'Fast, Balanced, and Deep stay. Every preset can be renamed and dragged into a new order. Added presets can be removed.',
+        reorder: 'Reorder',
+        reorderHint: 'Drag to reorder. Up and down arrows move it too.',
         unavailable: 'Not in the catalog',
         loading: 'Loading models…',
         refreshing: 'Refreshing models… Your edits are kept.',
@@ -42,6 +44,8 @@ window.__ModuleLoader__.load({
         reloadModels: 'Reload models',
         defaultEffort: 'Default',
         unsaved: 'Changes have not been saved.',
+        unsavedHint: 'Changes have not been saved. Cards and shortcuts stay as they are until you save.',
+        close: 'Close',
         shortcutsFailed: 'Shortcuts are unavailable:',
         shortcutFast: 'Apply Fast model preset',
         shortcutBalanced: 'Apply Balanced model preset',
@@ -54,7 +58,7 @@ window.__ModuleLoader__.load({
         save: 'Save',
         saved: 'Saved on this device.',
         shortcutHint: 'Change the keys in Settings, Keyboard shortcuts.',
-        summary: 'Fast, Balanced, and Deep default to Ctrl+Alt+1, 2, and 3. Added presets default to Ctrl+Alt+4 and 5. Linux Web has no default binding.',
+        summary: 'After you save, shortcuts follow this list from top to bottom: Ctrl+Alt+1 through 5. Linux Web has no default binding.',
         pageHint: 'Each preset has a model and a reasoning effort. Add up to five. Save keeps the choice on this device.',
       },
       zh: {
@@ -71,7 +75,9 @@ window.__ModuleLoader__.load({
         extraPreset: '预设 {n}',
         shortcutExtra: '应用模型预设 {n}',
         maxPresets: '最多 5 个预设。',
-        keptDefaults: '快速、均衡、深入会保留。新加的预设可以改名或移除。',
+        keptDefaults: '快速、均衡、深入会保留。每一档都可以改名，也可以拖动排序。新加的预设可以移除。',
+        reorder: '排序',
+        reorderHint: '拖动可以调整顺序，上下方向键也可以。',
         unavailable: '当前目录没有这个模型',
         loading: '正在加载模型…',
         refreshing: '正在刷新模型列表，修改会保留。',
@@ -85,6 +91,8 @@ window.__ModuleLoader__.load({
         reloadModels: '重新加载模型',
         defaultEffort: '默认',
         unsaved: '修改尚未保存。',
+        unsavedHint: '修改尚未保存。保存之后，卡片和快捷键才会换成现在的顺序和名称。',
+        close: '收起',
         shortcutsFailed: '快捷键暂不可用：',
         shortcutFast: '应用快速模型预设',
         shortcutBalanced: '应用均衡模型预设',
@@ -97,7 +105,7 @@ window.__ModuleLoader__.load({
         save: '保存',
         saved: '已保存在这台设备上。',
         shortcutHint: '按键可以在设置的「快捷键」里改。',
-        summary: '快速、均衡、深入默认是 Ctrl+Alt+1、2、3。新加的预设默认是 Ctrl+Alt+4 和 5。Linux 网页版没有默认快捷键。',
+        summary: '保存后，快捷键按这个列表从上到下对应 Ctrl+Alt+1 到 5。Linux 网页版没有默认快捷键。',
         pageHint: '每一档选一个模型和一个推理等级，最多可以加到 5 个。保存后只记在这台设备上。',
       },
     };
@@ -110,7 +118,7 @@ window.__ModuleLoader__.load({
       '.qmp-choice,.qmp-config,.qmp-save{margin:0;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;cursor:pointer}',
       '.qmp-choice{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:54px;width:100%;padding:8px 10px;border-radius:12px;text-align:left;transition:background 140ms ease,border-color 140ms ease}',
       '.qmp-choice:hover:not(:disabled),.qmp-config:hover,.qmp-save:hover{background:var(--dsw-alias-interactive-bg-hover)}',
-      '.qmp-choice:focus-visible,.qmp-config:focus-visible,.qmp-save:focus-visible,.qmp-add:focus-visible,.qmp-remove:focus-visible,.qmp-field select:focus-visible,.qmp-text:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
+      '.qmp-choice:focus-visible,.qmp-config:focus-visible,.qmp-save:focus-visible,.qmp-add:focus-visible,.qmp-remove:focus-visible,.qmp-drag:focus-visible,.qmp-field select:focus-visible,.qmp-text:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
       '.qmp-choice.is-selected{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 50%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-layer-1))}',
       '.qmp-choice:disabled,.qmp-save:disabled,.qmp-field select:disabled{cursor:default;opacity:.55}',
       '.qmp-name{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;line-height:17px;font-weight:550}',
@@ -123,8 +131,13 @@ window.__ModuleLoader__.load({
       '.qmp-config,.qmp-save{padding:4px 10px;font-size:12px;line-height:16px}',
       '.qmp-editor{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px}',
       '.qmp-field{position:relative;min-width:0;margin:0;padding:28px 10px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px}',
-      '.qmp-field legend{position:absolute;top:8px;left:10px;right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;font-size:12px}',
+      '.qmp-field legend{position:absolute;top:8px;left:34px;right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;font-size:12px}',
       '.qmp-field.is-removable legend{right:72px}',
+      '.qmp-field.is-dragging{opacity:.72}',
+      '.qmp-field.is-drop-target{border-color:var(--dsw-alias-brand-primary)}',
+      '.qmp-drag{position:absolute;top:5px;left:6px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:grab;touch-action:none}',
+      '.qmp-drag:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}',
+      '.qmp-drag:active{cursor:grabbing}',
       '.qmp-remove{position:absolute;top:6px;right:8px;margin:0;padding:2px 4px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:16px;cursor:pointer}',
       '.qmp-remove:hover{color:var(--dsw-alias-state-error-primary)}',
       '.qmp-text{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px}',
@@ -191,7 +204,7 @@ window.__ModuleLoader__.load({
       if (!raw || typeof raw.id !== 'string' || !raw.id) return null;
       if (typeof raw.model !== 'string' || !raw.model || typeof raw.effort !== 'string') return null;
       const base = DEFAULTS.find(item => item.id === raw.id);
-      const name = !base && typeof raw.name === 'string' ? raw.name.trim().slice(0, 32) : '';
+      const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 32) : '';
       return {
         id: raw.id,
         model: raw.model,
@@ -205,20 +218,49 @@ window.__ModuleLoader__.load({
 
     function normalizePresets(list) {
       const seen = new Set();
-      const savedDefaults = new Map();
-      const extras = [];
+      const ordered = [];
       for (const raw of Array.isArray(list) ? list : []) {
         const item = readPreset(raw);
         if (!item || seen.has(item.id)) continue;
         seen.add(item.id);
-        if (isDefaultPreset(item.id)) savedDefaults.set(item.id, item);
-        else extras.push(item);
+        ordered.push(item);
       }
-      const merged = [
-        ...DEFAULTS.map(item => savedDefaults.get(item.id) || { ...item }),
-        ...extras,
-      ].slice(0, MAX_PRESETS);
-      return merged.map((item, index) => ({ ...item, code: PRESET_CODES[index] }));
+      for (let defIndex = 0; defIndex < DEFAULTS.length; defIndex += 1) {
+        const item = DEFAULTS[defIndex];
+        if (seen.has(item.id)) continue;
+        let at = ordered.length;
+        for (let nextIndex = defIndex + 1; nextIndex < DEFAULTS.length; nextIndex += 1) {
+          const next = ordered.findIndex(entry => entry.id === DEFAULTS[nextIndex].id);
+          if (next >= 0) {
+            at = next;
+            break;
+          }
+        }
+        ordered.splice(at, 0, { ...item });
+        seen.add(item.id);
+      }
+      while (ordered.length > MAX_PRESETS) {
+        let drop = -1;
+        for (let index = ordered.length - 1; index >= 0; index -= 1) {
+          if (!isDefaultPreset(ordered[index].id)) {
+            drop = index;
+            break;
+          }
+        }
+        if (drop < 0) break;
+        ordered.splice(drop, 1);
+      }
+      return ordered.slice(0, MAX_PRESETS).map((item, index) => ({ ...item, code: PRESET_CODES[index] }));
+    }
+
+    function reorderPresets(list, id, toIndex) {
+      const current = normalizePresets(list);
+      const from = current.findIndex(item => item.id === id);
+      if (from < 0 || !Number.isInteger(toIndex) || toIndex < 0 || toIndex >= current.length || from === toIndex) return current;
+      const next = current.slice();
+      const [item] = next.splice(from, 1);
+      next.splice(toIndex, 0, item);
+      return normalizePresets(next);
     }
 
     function loadPresets() {
@@ -600,8 +642,8 @@ window.__ModuleLoader__.load({
           'aria-expanded': open,
           'aria-controls': editorId,
           onClick: () => setOpen(value => !value),
-        }, !open ? label('configure') : draftDirty ? label('unsaved') : label('done')),
-        !open && draftDirty ? h('p', { className: 'qmp-note', role: 'status' }, label('unsaved')) : null,
+        }, !open ? label('configure') : draftDirty ? label('close') : label('done')),
+        !open && draftDirty ? h('p', { className: 'qmp-note', role: 'status' }, label('unsavedHint')) : null,
         open ? h('div', { id: editorId, className: 'qmp-editor' }, h(ConfigEditor, {
           locale: props.locale,
           remote: props.remote,
@@ -626,6 +668,7 @@ window.__ModuleLoader__.load({
         presets: 'M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-6 3v4',
         chevron: 'm6 9 6 6 6-6',
         check: 'm5 12 4 4L19 6',
+        grip: 'M8 7h8M8 12h8M8 17h8',
         settings: 'M4 7h16M4 17h16M8 4v6m8 4v6',
         retry: 'M20 7v5h-5M4.8 8a8 8 0 0 1 13-3L20 8M4 17a8 8 0 0 0 13 3',
         spinner: 'M12 3a9 9 0 1 1-9 9',
@@ -821,6 +864,8 @@ window.__ModuleLoader__.load({
       const [saveError, setSaveError] = React.useState(null);
       const [retry, setRetry] = React.useState(0);
       const [refreshing, setRefreshing] = React.useState(true);
+      const [draggingId, setDraggingId] = React.useState(null);
+      const dragRef = React.useRef(null);
       const label = props.t;
       const chosenRef = React.useRef(chosen);
 
@@ -854,6 +899,66 @@ window.__ModuleLoader__.load({
         });
         return () => { gone = true; };
       }, [props.remote, retry, catalogVersion, label]);
+
+      function insertionIndex(root, dragId, clientY) {
+        const rows = [...root.querySelectorAll('[data-preset-id]')];
+        let to = 0;
+        for (const row of rows) {
+          if (row.getAttribute('data-preset-id') === dragId) continue;
+          const rect = row.getBoundingClientRect();
+          if (clientY > rect.top + rect.height / 2) to += 1;
+        }
+        return to;
+      }
+
+      function beginDrag(event, presetId) {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const root = event.currentTarget.closest('.qmp-editor');
+        if (!root) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        dragRef.current = {
+          id: presetId,
+          pointerId: event.pointerId,
+          index: insertionIndex(root, presetId, event.clientY),
+          startIds: draft.map(item => item.id),
+        };
+        setDraggingId(presetId);
+      }
+
+      function trackDrag(event) {
+        const drag = dragRef.current;
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        const root = event.currentTarget.closest('.qmp-editor');
+        if (!root) return;
+        const to = insertionIndex(root, drag.id, event.clientY);
+        if (to === drag.index) return;
+        drag.index = to;
+        setNote(null);
+        setSaveError(null);
+        setDraft(current => reorderPresets(current, drag.id, to));
+      }
+
+      function finishDrag(event, commit) {
+        const drag = dragRef.current;
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        dragRef.current = null;
+        setDraggingId(null);
+        if (commit || !drag.startIds) return;
+        setDraft(current => {
+          const byId = new Map(current.map(item => [item.id, item]));
+          const restored = drag.startIds.map(id => byId.get(id)).filter(Boolean);
+          return restored.length === current.length ? normalizePresets(restored) : current;
+        });
+      }
+
+      function movePreset(presetId, direction) {
+        setNote(null);
+        setSaveError(null);
+        setDraft(current => {
+          const from = current.findIndex(item => item.id === presetId);
+          return reorderPresets(current, presetId, from + direction);
+        });
+      }
 
       function update(id, patch) {
         setNote(null);
@@ -899,7 +1004,29 @@ window.__ModuleLoader__.load({
           const effortPresent = efforts.length ? efforts.some(level => level.id === preset.effort) : preset.effort === '';
           const title = presetTitle(preset, index, label);
           const removable = !isDefaultPreset(preset.id);
-          return h('fieldset', { key: preset.id, className: 'qmp-field' + (removable ? ' is-removable' : '') },
+          const namePlaceholder = isDefaultPreset(preset.id)
+            ? label(preset.label)
+            : label('extraPreset').replace('{n}', String(index + 1));
+          return h('fieldset', {
+            key: preset.id,
+            className: 'qmp-field' + (removable ? ' is-removable' : '') + (draggingId === preset.id ? ' is-dragging' : ''),
+            'data-preset-id': preset.id,
+          },
+            h('button', {
+              type: 'button',
+              className: 'qmp-drag',
+              'aria-label': label('reorder') + ' ' + title,
+              title: label('reorderHint'),
+              onPointerDown: event => beginDrag(event, preset.id),
+              onPointerMove: trackDrag,
+              onPointerUp: event => finishDrag(event, true),
+              onPointerCancel: event => finishDrag(event, false),
+              onKeyDown: event => {
+                if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+                event.preventDefault();
+                movePreset(preset.id, event.key === 'ArrowUp' ? -1 : 1);
+              },
+            }, h(Glyph, { name: 'grip', size: 14 })),
             h('legend', null, title),
             removable ? h('button', {
               type: 'button',
@@ -911,14 +1038,14 @@ window.__ModuleLoader__.load({
                 setDraft(current => withoutPreset(current, preset.id));
               },
             }, label('removePreset')) : null,
-            removable ? h('label', null, label('presetName'), h('input', {
+            h('label', null, label('presetName'), h('input', {
               className: 'qmp-text',
               type: 'text',
               maxLength: 32,
               value: preset.name || '',
-              placeholder: label('extraPreset').replace('{n}', String(index + 1)),
+              placeholder: namePlaceholder,
               onChange: event => update(preset.id, { name: event.target.value }),
-            })) : null,
+            })),
             h('label', null, label('model'), h('select', {
               disabled: !rows.length,
               value: optionValue(shownProvider, preset.model),
@@ -983,7 +1110,7 @@ window.__ModuleLoader__.load({
             },
           }, label('save'))),
         note ? h('p', { className: 'qmp-note', role: 'status' }, note) : null,
-        dirty && !note ? h('p', { className: 'qmp-note', role: 'status' }, label('unsaved')) : null,
+        dirty && !note ? h('p', { className: 'qmp-note', role: 'status' }, label('unsavedHint')) : null,
         shortcutState.error ? h('p', { className: 'qmp-error', role: 'alert' }, label('shortcutsFailed') + shortcutState.error) : null,
         h('p', { className: 'qmp-note' }, label('shortcutHint')),
       );
@@ -1015,15 +1142,14 @@ window.__ModuleLoader__.load({
               const preset = list[index];
               const name = typeof preset.name === 'string' ? preset.name.trim() : '';
               const custom = !isDefaultPreset(preset.id);
-              const extraLabel = t('shortcutExtra').replace('{n}', String(index + 1));
+              const positionLabel = t('shortcutExtra').replace('{n}', String(index + 1));
+              const builtinAlias = preset.id === 'fast' ? 'Fast model' : preset.id === 'balanced' ? 'Balanced model' : preset.id === 'deep' ? 'Deep model' : '';
               created.push(shortcuts.register({
                 id: 'quick-model.' + preset.id,
-                label: () => (custom
-                  ? name || extraLabel
-                  : t('shortcut' + preset.label[0].toUpperCase() + preset.label.slice(1))),
-                aliases: custom
-                  ? [extraLabel].concat(name ? [name] : [])
-                  : [preset.id === 'fast' ? 'Fast model' : preset.id === 'balanced' ? 'Balanced model' : 'Deep model'],
+                label: () => (name || (custom
+                  ? positionLabel
+                  : t('shortcut' + preset.label[0].toUpperCase() + preset.label.slice(1)))),
+                aliases: [positionLabel, builtinAlias, name].filter(Boolean),
                 defaults: shortcutDefaults(preset.code),
                 regions: ['page', 'editable'],
                 modals: [],
