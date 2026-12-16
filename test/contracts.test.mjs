@@ -28,7 +28,7 @@ function domain({ stored = null, rejectWrite = false } = {}) {
     section('    function createStore', '    function sameChoice'),
     section('    function shortcutDefaults', '    function Picker'),
     section('    function registerShortcuts', "    return {\n      inject:"),
-    '({ getPresets, savePresets, subscribePresets, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, nextEnabledIndex, currentChoiceView, registerShortcuts })',
+    '({ getPresets, savePresets, loadPresets, subscribePresets, withAddedPreset, withoutPreset, presetTitle, createStore, choiceOf, shortcutDefaults, groupsFromCatalog, createSelectionRunner, presetSurface, nextEnabledIndex, selectedPresetIndex, currentChoiceView, registerShortcuts })',
   ].join('\n');
   return vm.runInNewContext(code, { localStorage: storage });
 }
@@ -351,4 +351,89 @@ test('retrying a failed selection actually submits that preset again and clears 
   assert.equal(selections.length, 2);
   assert.deepEqual(copy(selections[1]), copy(selections[0]));
   assert.equal(actions.feedback.getSnapshot().error, null);
+});
+
+test('legacy three-preset storage still loads, and a missing effort keeps that default', () => {
+  const api = domain({ stored: JSON.stringify({
+    fast: { model: 'plain-model', effort: '', provider: 'acct' },
+    balanced: { model: 'deepseek-flash', effort: 'low' },
+    deep: { model: 'nope' },
+  }) });
+  const loaded = api.loadPresets();
+  assert.equal(loaded.length, 3);
+  assert.equal(loaded[0].model, 'plain-model');
+  assert.equal(loaded[0].provider, 'acct');
+  assert.equal(loaded[0].code, 'Digit1');
+  assert.equal(loaded[1].effort, 'low');
+  assert.equal(loaded[2].model, 'deepseek-v4-pro');
+  assert.equal(loaded[2].effort, 'max');
+});
+
+test('added presets stop at five, keep the original three, and round-trip a custom name', () => {
+  const api = domain();
+  let list = api.getPresets();
+  list = api.withAddedPreset(list);
+  list = api.withAddedPreset(list);
+  list = api.withAddedPreset(list);
+  assert.deepEqual(copy(list.map(item => item.id)), ['fast', 'balanced', 'deep', 'extra-1', 'extra-2']);
+  assert.deepEqual(copy(list.map(item => item.code)), ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5']);
+  api.savePresets(list.map((item, index) => (index === 3 ? { ...item, name: '  Night shift  ' } : item)));
+  const loaded = api.loadPresets();
+  assert.equal(loaded.length, 5);
+  assert.equal(loaded[3].name, 'Night shift');
+  assert.equal(loaded[3].code, 'Digit4');
+  assert.equal(api.withoutPreset(loaded, 'fast').some(item => item.id === 'fast'), true);
+  assert.equal(api.withoutPreset(loaded, 'extra-1').some(item => item.id === 'extra-1'), false);
+  assert.equal(api.presetTitle(loaded[3], 3, key => key), 'Night shift');
+  assert.equal(api.presetTitle(loaded[4], 4, key => (key === 'extraPreset' ? 'Preset {n}' : key)), 'Preset 5');
+  assert.equal(api.presetTitle(loaded[0], 0, key => (key === 'fast' ? 'Fast' : key)), 'Fast');
+});
+
+test('stored presets above five and broken rows are reduced to the original three plus two extras', () => {
+  const api = domain({ stored: JSON.stringify({ v: 2, items: [
+    { id: 'fast', model: 'm', effort: 'low', code: 'Digit1' },
+    { id: 'balanced', model: 'm', effort: 'high', code: 'Digit2' },
+    { id: 'deep', model: 'm', effort: 'max', code: 'Digit3' },
+    { id: 'extra-1', model: 'm', effort: '', code: 'Digit4', name: 'A' },
+    { id: 'extra-2', model: 'm', effort: '', code: 'Digit5', name: 'B' },
+    { id: 'extra-3', model: 'm', effort: '', name: 'C' },
+    { id: 'extra-1', model: 'other', effort: '', name: 'dup' },
+    { id: 'nope', model: '', effort: '' },
+  ] }) });
+  const loaded = api.loadPresets();
+  assert.deepEqual(copy(loaded.map(item => item.id)), ['fast', 'balanced', 'deep', 'extra-1', 'extra-2']);
+  assert.equal(loaded[3].name, 'A');
+  assert.equal(loaded.find(item => item.id === 'balanced').name, undefined);
+});
+
+test('only the first preset matching the current model counts as selected', () => {
+  const api = domain();
+  assert.equal(api.selectedPresetIndex([false, true, true]), 1);
+  assert.equal(api.selectedPresetIndex([true, true]), 0);
+  assert.equal(api.selectedPresetIndex([false, false]), -1);
+  assert.equal(api.selectedPresetIndex([]), -1);
+});
+
+test('adding a preset registers its shortcut and removing it disposes that shortcut', () => {
+  const api = domain();
+  const harness = shortcutHarness(api);
+  api.savePresets(api.withAddedPreset(api.withAddedPreset(api.getPresets())));
+  assert.equal(harness.commands.size, 5);
+  assert.equal(harness.commands.get('quick-model.extra-2').defaults['desktop:linux'].code, 'Digit5');
+  assert.equal(harness.commands.get('quick-model.extra-2').label(), 'shortcutExtra');
+  assert.ok(harness.commands.get('quick-model.extra-2').aliases.includes('shortcutExtra'));
+  assert.equal(harness.commands.get('quick-model.fast').regions.includes('editable'), true);
+  api.savePresets(api.getPresets().map(item => (item.id === 'extra-2' ? { ...item, name: 'Night' } : item)));
+  assert.equal(harness.commands.get('quick-model.extra-2').label(), 'Night');
+  assert.ok(harness.commands.get('quick-model.extra-2').aliases.includes('shortcutExtra'));
+  const shifted = api.withoutPreset(api.getPresets(), 'extra-1');
+  assert.equal(shifted.find(item => item.id === 'extra-2').code, 'Digit4');
+  api.savePresets(shifted);
+  assert.equal(harness.commands.get('quick-model.extra-2').defaults['web:windows'].code, 'Digit4');
+  api.savePresets(api.withoutPreset(api.getPresets(), 'extra-2'));
+  assert.equal(harness.commands.size, 3);
+  assert.equal(harness.commands.has('quick-model.fast'), true);
+  assert.equal(harness.commands.has('quick-model.extra-2'), false);
+  harness.dispose();
+  assert.equal(harness.commands.size, 0);
 });

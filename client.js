@@ -22,6 +22,13 @@ window.__ModuleLoader__.load({
         fast: 'Fast',
         balanced: 'Balanced',
         deep: 'Deep',
+        addPreset: 'Add preset',
+        removePreset: 'Remove',
+        presetName: 'Name',
+        extraPreset: 'Preset {n}',
+        shortcutExtra: 'Apply model preset {n}',
+        maxPresets: 'Five presets is the maximum.',
+        keptDefaults: 'Fast, Balanced, and Deep stay. Added presets can be renamed or removed.',
         unavailable: 'Not in the catalog',
         loading: 'Loading models…',
         refreshing: 'Refreshing models… Your edits are kept.',
@@ -47,8 +54,8 @@ window.__ModuleLoader__.load({
         save: 'Save',
         saved: 'Saved on this device.',
         shortcutHint: 'Change the keys in Settings, Keyboard shortcuts.',
-        summary: 'Ctrl+Alt+1, Ctrl+Alt+2, and Ctrl+Alt+3 select the three presets.',
-        pageHint: 'Each preset has a model and a reasoning effort. Save keeps the choice on this device.',
+        summary: 'Fast, Balanced, and Deep default to Ctrl+Alt+1, 2, and 3. Added presets default to Ctrl+Alt+4 and 5. Linux Web has no default binding.',
+        pageHint: 'Each preset has a model and a reasoning effort. Add up to five. Save keeps the choice on this device.',
       },
       zh: {
         title: '模型预设',
@@ -58,6 +65,13 @@ window.__ModuleLoader__.load({
         fast: '快速',
         balanced: '均衡',
         deep: '深入',
+        addPreset: '添加预设',
+        removePreset: '移除',
+        presetName: '名称',
+        extraPreset: '预设 {n}',
+        shortcutExtra: '应用模型预设 {n}',
+        maxPresets: '最多 5 个预设。',
+        keptDefaults: '快速、均衡、深入会保留。新加的预设可以改名或移除。',
         unavailable: '当前目录没有这个模型',
         loading: '正在加载模型…',
         refreshing: '正在刷新模型列表，修改会保留。',
@@ -83,8 +97,8 @@ window.__ModuleLoader__.load({
         save: '保存',
         saved: '已保存在这台设备上。',
         shortcutHint: '按键可以在设置的「快捷键」里改。',
-        summary: 'Ctrl+Alt+1 / 2 / 3 分别选这三个档。',
-        pageHint: '每一档选一个模型和一个推理等级。保存后只记在这台设备上。',
+        summary: '快速、均衡、深入默认是 Ctrl+Alt+1、2、3。新加的预设默认是 Ctrl+Alt+4 和 5。Linux 网页版没有默认快捷键。',
+        pageHint: '每一档选一个模型和一个推理等级，最多可以加到 5 个。保存后只记在这台设备上。',
       },
     };
 
@@ -92,11 +106,11 @@ window.__ModuleLoader__.load({
       '.qmp{box-sizing:border-box;width:calc(100% - 2 * var(--dsh-composer-side-clearance));max-width:var(--dsh-composer-card-max-width);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0 10px;color:var(--dsw-alias-label-primary);font:inherit}',
       '.qmp-page{color:var(--dsw-alias-label-primary);font:inherit;display:flex;flex-direction:column;gap:10px}',
       '.qmp-heading{margin:0;font-size:12px;line-height:16px;color:var(--dsw-alias-label-secondary)}',
-      '.qmp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}',
+      '.qmp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;width:100%}',
       '.qmp-choice,.qmp-config,.qmp-save{margin:0;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;cursor:pointer}',
       '.qmp-choice{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:54px;width:100%;padding:8px 10px;border-radius:12px;text-align:left;transition:background 140ms ease,border-color 140ms ease}',
       '.qmp-choice:hover:not(:disabled),.qmp-config:hover,.qmp-save:hover{background:var(--dsw-alias-interactive-bg-hover)}',
-      '.qmp-choice:focus-visible,.qmp-config:focus-visible,.qmp-save:focus-visible,.qmp-field select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
+      '.qmp-choice:focus-visible,.qmp-config:focus-visible,.qmp-save:focus-visible,.qmp-add:focus-visible,.qmp-remove:focus-visible,.qmp-field select:focus-visible,.qmp-text:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
       '.qmp-choice.is-selected{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 50%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-layer-1))}',
       '.qmp-choice:disabled,.qmp-save:disabled,.qmp-field select:disabled{cursor:default;opacity:.55}',
       '.qmp-name{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;line-height:17px;font-weight:550}',
@@ -108,8 +122,15 @@ window.__ModuleLoader__.load({
       '.qmp-error{color:var(--dsw-alias-state-error-primary)}',
       '.qmp-config,.qmp-save{padding:4px 10px;font-size:12px;line-height:16px}',
       '.qmp-editor{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px}',
-      '.qmp-field{min-width:0;margin:0;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px}',
-      '.qmp-field legend{padding:0 4px;font-size:12px}',
+      '.qmp-field{position:relative;min-width:0;margin:0;padding:28px 10px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px}',
+      '.qmp-field legend{position:absolute;top:8px;left:10px;right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;font-size:12px}',
+      '.qmp-field.is-removable legend{right:72px}',
+      '.qmp-remove{position:absolute;top:6px;right:8px;margin:0;padding:2px 4px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:16px;cursor:pointer}',
+      '.qmp-remove:hover{color:var(--dsw-alias-state-error-primary)}',
+      '.qmp-text{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px}',
+      '.qmp-add{box-sizing:border-box;width:100%;margin:0;border:1px dashed var(--dsw-alias-border-l2);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:12px;line-height:16px;padding:8px 10px;cursor:pointer}',
+      '.qmp-add:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}',
+      '.qmp-add:disabled{cursor:default;opacity:.55}',
       '.qmp-field label{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:12px;color:var(--dsw-alias-label-secondary)}',
       '.qmp-field select{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px}',
       '.qmp-actions{display:flex;justify-content:flex-end}',
@@ -130,7 +151,7 @@ window.__ModuleLoader__.load({
       '.qmp-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 10px}',
       '.qmp-menu-heading strong{display:block;font-size:12px;line-height:18px;font-weight:600}',
       '.qmp-menu-mark{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2)}',
-      '.qmp-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 2px}',
+      '.qmp-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;padding:0 2px}',
       '.qmp-menu-item{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;width:100%;margin:0;padding:10px 9px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background 120ms ease,border-color 120ms ease}',
       '.qmp-menu-item:hover:not(:disabled),.qmp-menu-item:focus-visible{background:var(--dsw-alias-interactive-bg-hover)}',
       '.qmp-menu-item[aria-checked="true"]{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 23%,transparent);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-overlay))}',
@@ -157,25 +178,69 @@ window.__ModuleLoader__.load({
     ].join('');
 
     const listeners = new Set();
+    const MAX_PRESETS = 5;
+    const PRESET_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'];
     let loaded = false;
     let presets = DEFAULTS.map(item => ({ ...item }));
+
+    function isDefaultPreset(id) {
+      return DEFAULTS.some(item => item.id === id);
+    }
+
+    function readPreset(raw) {
+      if (!raw || typeof raw.id !== 'string' || !raw.id) return null;
+      if (typeof raw.model !== 'string' || !raw.model || typeof raw.effort !== 'string') return null;
+      const base = DEFAULTS.find(item => item.id === raw.id);
+      const name = !base && typeof raw.name === 'string' ? raw.name.trim().slice(0, 32) : '';
+      return {
+        id: raw.id,
+        model: raw.model,
+        effort: raw.effort,
+        ...(typeof raw.provider === 'string' && raw.provider ? { provider: raw.provider } : {}),
+        label: base ? base.label : 'custom',
+        ...(name ? { name } : {}),
+        code: typeof raw.code === 'string' ? raw.code : '',
+      };
+    }
+
+    function normalizePresets(list) {
+      const seen = new Set();
+      const savedDefaults = new Map();
+      const extras = [];
+      for (const raw of Array.isArray(list) ? list : []) {
+        const item = readPreset(raw);
+        if (!item || seen.has(item.id)) continue;
+        seen.add(item.id);
+        if (isDefaultPreset(item.id)) savedDefaults.set(item.id, item);
+        else extras.push(item);
+      }
+      const merged = [
+        ...DEFAULTS.map(item => savedDefaults.get(item.id) || { ...item }),
+        ...extras,
+      ].slice(0, MAX_PRESETS);
+      return merged.map((item, index) => ({ ...item, code: PRESET_CODES[index] }));
+    }
 
     function loadPresets() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        return DEFAULTS.map(item => {
-          const saved = raw && raw[item.id];
-          if (!saved || typeof saved.model !== 'string' || typeof saved.effort !== 'string') return { ...item };
-          return {
-            ...item,
-            model: saved.model,
-            effort: saved.effort,
-            ...(typeof saved.provider === 'string' && saved.provider ? { provider: saved.provider } : {}),
-          };
-        });
+        if (raw && raw.v === 2) return normalizePresets(raw.items);
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          return normalizePresets(DEFAULTS.map(item => {
+            const saved = raw[item.id];
+            if (!saved || typeof saved.model !== 'string' || typeof saved.effort !== 'string') return { ...item };
+            return {
+              ...item,
+              model: saved.model,
+              effort: saved.effort,
+              ...(typeof saved.provider === 'string' && saved.provider ? { provider: saved.provider } : {}),
+            };
+          }));
+        }
       } catch {
-        return DEFAULTS.map(item => ({ ...item }));
+        // Keep the three built-in presets when stored data cannot be read.
       }
+      return DEFAULTS.map(item => ({ ...item }));
     }
 
     function getPresets() {
@@ -188,18 +253,58 @@ window.__ModuleLoader__.load({
     }
 
     function savePresets(next) {
-      const stored = {};
-      for (const item of next) {
-        stored[item.id] = {
+      const items = normalizePresets(next).map(item => ({ ...item }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 2,
+        items: items.map(item => ({
+          id: item.id,
           model: item.model,
           effort: item.effort,
           ...(item.provider ? { provider: item.provider } : {}),
-        };
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+          label: item.label,
+          ...(item.name ? { name: item.name } : {}),
+          code: item.code,
+        })),
+      }));
       loaded = true;
-      presets = next;
+      presets = items;
       for (const callback of listeners) callback();
+    }
+
+    function withAddedPreset(list) {
+      const current = normalizePresets(list);
+      if (current.length >= MAX_PRESETS) return current;
+      const seed = current[current.length - 1] || DEFAULTS[0];
+      const used = new Set(current.map(item => item.id));
+      let id = '';
+      for (let n = 1; n < 100; n += 1) {
+        const candidate = 'extra-' + n;
+        if (!used.has(candidate)) {
+          id = candidate;
+          break;
+        }
+      }
+      if (!id) return current;
+      return normalizePresets([...current, {
+        id,
+        model: seed.model,
+        effort: seed.effort,
+        ...(seed.provider ? { provider: seed.provider } : {}),
+        label: 'custom',
+        code: '',
+      }]);
+    }
+
+    function withoutPreset(list, id) {
+      if (isDefaultPreset(id)) return normalizePresets(list);
+      return normalizePresets((Array.isArray(list) ? list : []).filter(item => !item || item.id !== id));
+    }
+
+    function presetTitle(preset, index, translate) {
+      const name = typeof preset.name === 'string' ? preset.name.trim() : '';
+      if (name) return name;
+      if (preset.label && preset.label !== 'custom') return translate(preset.label);
+      return translate('extraPreset').replace('{n}', String(index + 1));
     }
 
     function localeIdOf(locale) {
@@ -221,6 +326,8 @@ window.__ModuleLoader__.load({
         },
       };
     }
+
+    const editorDraft = createStore(null);
 
     function preferGroup(groups, preset) {
       const ranked = (preset.provider ? groups.filter(group => group.id === preset.provider) : groups).slice().sort((a, b) => {
@@ -333,6 +440,10 @@ window.__ModuleLoader__.load({
       return available[(position + (key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1) + available.length) % available.length];
     }
 
+    function selectedPresetIndex(matched) {
+      return matched.indexOf(true);
+    }
+
     function currentChoiceView(groups, current, fallback) {
       const model = groups.find(group => group.id === current?.provider)?.models.find(item => item.id === current?.model);
       const effortId = current?.reasoningEffort ?? model?.reasoning?.defaultEffort;
@@ -349,6 +460,8 @@ window.__ModuleLoader__.load({
         () => localeIdOf(props.locale),
       );
       const chosen = React.useSyncExternalStore(subscribePresets, getPresets);
+      const retainedDraft = React.useSyncExternalStore(editorDraft.subscribe, editorDraft.getSnapshot);
+      const draftDirty = retainedDraft !== null && JSON.stringify(retainedDraft) !== JSON.stringify(chosen);
       const shortcutState = React.useSyncExternalStore(props.shortcutState.subscribe, props.shortcutState.getSnapshot);
       const feedback = React.useSyncExternalStore(props.actions.feedback.subscribe, props.actions.feedback.getSnapshot);
       const navigation = React.useSyncExternalStore(props.navigationState.subscribe, props.navigationState.getSnapshot);
@@ -416,11 +529,15 @@ window.__ModuleLoader__.load({
       const operationError = feedback.sessionId === sessionId ? feedback.error : null;
       const visibleError = operationError || error || snapshot?.error;
 
-      const buttons = props.compact ? null : chosen.map(preset => {
+      const selectedIndex = loading ? -1 : selectedPresetIndex(chosen.map(preset => {
+        const resolved = preferGroup(groups, preset);
+        return sameChoice(current, preset, resolved);
+      }));
+      const buttons = props.compact ? null : chosen.map((preset, index) => {
         const resolved = loading ? null : preferGroup(groups, preset);
         const effort = resolved && (resolved.model.reasoning?.efforts || []).find(item => item.id === preset.effort);
         const ready = Boolean(choiceOf(groups, preset)) && !loading;
-        const pressed = sameChoice(current, preset, resolved);
+        const pressed = index === selectedIndex;
         const modelName = resolved ? resolved.model.name : preset.model;
         const effortName = effort ? effort.name : preset.effort || label('defaultEffort');
         const combo = (keys.find(row => row.id === 'quick-model.' + preset.id) || {}).keys;
@@ -442,7 +559,7 @@ window.__ModuleLoader__.load({
             });
           },
         }, h('span', { className: 'qmp-name' }, h(Glyph, { name: preset.id, size: 13 }),
-          h('span', { className: 'qmp-banner-label' }, label(preset.label)),
+          h('span', { className: 'qmp-banner-label' }, presetTitle(preset, index, label)),
           pressed ? h(Glyph, { name: 'check', size: 13, className: 'qmp-card-check' }) : null),
         h('span', { className: 'qmp-meta' }, meta));
       });
@@ -483,7 +600,8 @@ window.__ModuleLoader__.load({
           'aria-expanded': open,
           'aria-controls': editorId,
           onClick: () => setOpen(value => !value),
-        }, open ? label('done') : label('configure')),
+        }, !open ? label('configure') : draftDirty ? label('unsaved') : label('done')),
+        !open && draftDirty ? h('p', { className: 'qmp-note', role: 'status' }, label('unsaved')) : null,
         open ? h('div', { id: editorId, className: 'qmp-editor' }, h(ConfigEditor, {
           locale: props.locale,
           remote: props.remote,
@@ -530,7 +648,11 @@ window.__ModuleLoader__.load({
       const menuId = id + '-presets';
       const anchorStyle = { '--qmp-anchor': '--qmp-' + id.replace(/[^a-zA-Z0-9_-]/g, '') };
       const t = props.t;
-      const items = props.chosen.map(preset => {
+      const selectedIndex = selectedPresetIndex(props.chosen.map(preset => {
+        const resolved = preferGroup(props.groups, preset);
+        return sameChoice(props.current, preset, resolved);
+      }));
+      const items = props.chosen.map((preset, index) => {
         const resolved = preferGroup(props.groups, preset);
         const effort = resolved && effortOptions(resolved.model).find(level => level.id === preset.effort);
         const shortcut = props.keys.find(row => row.id === 'quick-model.' + preset.id);
@@ -539,8 +661,8 @@ window.__ModuleLoader__.load({
         const ready = !props.loading && Boolean(choiceOf(props.groups, preset));
         return {
           preset, resolved, ready,
-          selected: sameChoice(props.current, preset, resolved),
-          label: t(preset.label),
+          selected: index === selectedIndex,
+          label: presetTitle(preset, index, t),
           detail: props.loading ? t('loading') : modelName + ' · ' + (ready ? effortName : t('unavailable')),
           modelName, effortName,
           shortcut: shortcut?.keys.join('') || '', aria: shortcut?.aria,
@@ -689,19 +811,28 @@ window.__ModuleLoader__.load({
         () => localeIdOf(props.locale),
       );
       const chosen = React.useSyncExternalStore(subscribePresets, getPresets);
+      const retainedDraft = React.useSyncExternalStore(editorDraft.subscribe, editorDraft.getSnapshot);
+      const draft = retainedDraft || chosen;
       const shortcutState = React.useSyncExternalStore(props.shortcutState.subscribe, props.shortcutState.getSnapshot);
       const catalogVersion = React.useSyncExternalStore(props.catalogVersion.subscribe, props.catalogVersion.getSnapshot);
       const [groups, setGroups] = React.useState(null);
-      const [draft, setDraft] = React.useState(chosen);
       const [note, setNote] = React.useState(null);
       const [error, setError] = React.useState(null);
       const [saveError, setSaveError] = React.useState(null);
       const [retry, setRetry] = React.useState(0);
       const [refreshing, setRefreshing] = React.useState(true);
       const label = props.t;
+      const chosenRef = React.useRef(chosen);
+
+      function setDraft(next) {
+        const base = editorDraft.getSnapshot() || chosen;
+        editorDraft.set(typeof next === 'function' ? next(base) : next);
+      }
 
       React.useEffect(() => {
-        setDraft(chosen);
+        if (chosenRef.current === chosen) return;
+        chosenRef.current = chosen;
+        editorDraft.set(null);
       }, [chosen]);
 
       React.useEffect(() => {
@@ -723,16 +854,6 @@ window.__ModuleLoader__.load({
         });
         return () => { gone = true; };
       }, [props.remote, retry, catalogVersion, label]);
-
-      React.useEffect(() => {
-        if (!groups || !groups.length) return;
-        setDraft(current => current.map(item => {
-          const resolved = preferGroup(groups, item);
-          if (!resolved) return item;
-          if (item.provider === resolved.provider) return item;
-          return { ...item, provider: resolved.provider };
-        }));
-      }, [groups]);
 
       function update(id, patch) {
         setNote(null);
@@ -761,6 +882,7 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'qmp-editor' },
         h('p', { className: 'qmp-note' }, label('pageHint')),
         h('p', { className: 'qmp-note' }, label('summary')),
+        h('p', { className: 'qmp-note' }, label('keptDefaults')),
         refreshing && groups !== null ? h('p', { className: 'qmp-note', role: 'status' }, label('refreshing')) : null,
         error ? h('p', { className: 'qmp-error', role: 'alert' }, error) : null,
         saveError ? h('p', { className: 'qmp-error', role: 'alert' }, saveError) : null,
@@ -769,16 +891,37 @@ window.__ModuleLoader__.load({
         groups !== null && (!groups.some(group => group.models?.length) || error) ? h('button', {
           type: 'button', className: 'qmp-config', disabled: refreshing, onClick: () => setRetry(value => value + 1),
         }, label('retry')) : null,
-        (groups === null ? [h('p', { key: 'loading', className: 'qmp-note' }, label('loading'))] : draft.map(preset => {
+        (groups === null ? [h('p', { key: 'loading', className: 'qmp-note' }, label('loading'))] : draft.map((preset, index) => {
           const rows = optionsFor();
-          const efforts = effortsFor(preset);
-          const modelPresent = rows.some(row => row.provider === preset.provider && row.model.id === preset.model);
+          const shownProvider = preset.provider || preferGroup(groups || [], preset)?.provider || '';
+          const efforts = effortsFor({ ...preset, provider: shownProvider });
+          const modelPresent = rows.some(row => row.provider === shownProvider && row.model.id === preset.model);
           const effortPresent = efforts.length ? efforts.some(level => level.id === preset.effort) : preset.effort === '';
-          return h('fieldset', { key: preset.id, className: 'qmp-field' },
-            h('legend', null, label(preset.label)),
+          const title = presetTitle(preset, index, label);
+          const removable = !isDefaultPreset(preset.id);
+          return h('fieldset', { key: preset.id, className: 'qmp-field' + (removable ? ' is-removable' : '') },
+            h('legend', null, title),
+            removable ? h('button', {
+              type: 'button',
+              className: 'qmp-remove',
+              'aria-label': label('removePreset') + ' ' + title,
+              onClick: () => {
+                setNote(null);
+                setSaveError(null);
+                setDraft(current => withoutPreset(current, preset.id));
+              },
+            }, label('removePreset')) : null,
+            removable ? h('label', null, label('presetName'), h('input', {
+              className: 'qmp-text',
+              type: 'text',
+              maxLength: 32,
+              value: preset.name || '',
+              placeholder: label('extraPreset').replace('{n}', String(index + 1)),
+              onChange: event => update(preset.id, { name: event.target.value }),
+            })) : null,
             h('label', null, label('model'), h('select', {
               disabled: !rows.length,
-              value: optionValue(preset.provider || '', preset.model),
+              value: optionValue(shownProvider, preset.model),
               onChange: event => {
                 let parsed;
                 try {
@@ -804,12 +947,26 @@ window.__ModuleLoader__.load({
             h('label', null, label('effort'), h('select', {
               disabled: !modelPresent || !efforts.length,
               value: preset.effort,
-              onChange: event => update(preset.id, { effort: event.target.value }),
+              onChange: event => update(preset.id, {
+                effort: event.target.value,
+                ...(preset.provider || !shownProvider ? {} : { provider: shownProvider }),
+              }),
             }, !effortPresent ? h('option', { value: preset.effort, disabled: true }, preset.effort + ' · ' + label('unavailable')) : null,
             !efforts.length && !preset.effort ? h('option', { value: '' }, label('defaultEffort')) : null,
             efforts.map(level => h('option', { key: level.id, value: level.id }, level.name || level.id)))),
           );
         })),
+        h('button', {
+          type: 'button',
+          className: 'qmp-add',
+          disabled: draft.length >= MAX_PRESETS,
+          onClick: () => {
+            setNote(null);
+            setSaveError(null);
+            setDraft(current => withAddedPreset(current));
+          },
+        }, label('addPreset')),
+        draft.length >= MAX_PRESETS ? h('p', { className: 'qmp-note' }, label('maxPresets')) : null,
         h('div', { className: 'qmp-actions' },
           h('button', {
             type: 'button',
@@ -849,42 +1006,76 @@ window.__ModuleLoader__.load({
         const shortcuts = ctx.shortcuts;
         const offs = [];
         let active = true;
-        try {
-          for (const preset of DEFAULTS) {
-            offs.push(shortcuts.register({
-              id: 'quick-model.' + preset.id,
-              label: () => t('shortcut' + preset.label[0].toUpperCase() + preset.label.slice(1)),
-              aliases: [preset.id === 'fast' ? 'Fast model' : preset.id === 'balanced' ? 'Balanced model' : 'Deep model'],
-              defaults: shortcutDefaults(preset.code),
-              regions: ['page', 'editable'],
-              modals: [],
-              resolve() {
-                if (ctx.layout.panelInfo.getSnapshot().activePanelId !== null) return { status: 'pass' };
-                const sessionId = ctx.uiSession.adapter.current.getSnapshot().props.sessionId;
-                const item = getPresets().find(row => row.id === preset.id);
-                if (!sessionId || !item) return { status: 'pass' };
-                let directory;
-                try {
-                  directory = ctx.modelDirectories.directoryFor(sessionId);
-                } catch {
-                  return { status: 'pass' };
-                }
-                return {
-                  status: 'handled',
-                  run() {
-                    void actions.run(sessionId, directory, item, () => active);
-                  },
-                };
-              },
-            }));
+        let restore = [];
+
+        function bind(list) {
+          const created = [];
+          try {
+            for (let index = 0; index < list.length; index += 1) {
+              const preset = list[index];
+              const name = typeof preset.name === 'string' ? preset.name.trim() : '';
+              const custom = !isDefaultPreset(preset.id);
+              const extraLabel = t('shortcutExtra').replace('{n}', String(index + 1));
+              created.push(shortcuts.register({
+                id: 'quick-model.' + preset.id,
+                label: () => (custom
+                  ? name || extraLabel
+                  : t('shortcut' + preset.label[0].toUpperCase() + preset.label.slice(1))),
+                aliases: custom
+                  ? [extraLabel].concat(name ? [name] : [])
+                  : [preset.id === 'fast' ? 'Fast model' : preset.id === 'balanced' ? 'Balanced model' : 'Deep model'],
+                defaults: shortcutDefaults(preset.code),
+                regions: ['page', 'editable'],
+                modals: [],
+                resolve() {
+                  if (ctx.layout.panelInfo.getSnapshot().activePanelId !== null) return { status: 'pass' };
+                  const sessionId = ctx.uiSession.adapter.current.getSnapshot().props.sessionId;
+                  const item = getPresets().find(row => row.id === preset.id);
+                  if (!sessionId || !item) return { status: 'pass' };
+                  let directory;
+                  try {
+                    directory = ctx.modelDirectories.directoryFor(sessionId);
+                  } catch {
+                    return { status: 'pass' };
+                  }
+                  return {
+                    status: 'handled',
+                    run() {
+                      void actions.run(sessionId, directory, item, () => active);
+                    },
+                  };
+                },
+              }));
+            }
+            return created;
+          } catch (error) {
+            for (const off of created) off();
+            throw error;
           }
-          state.set({ service: shortcuts, error: null });
-        } catch (error) {
-          for (const off of offs.splice(0)) off();
-          state.set({ service: shortcuts, error: error instanceof Error ? error.message : String(error) });
         }
+
+        function sync() {
+          for (const off of offs.splice(0)) off();
+          const desired = getPresets().map(item => ({ ...item }));
+          try {
+            offs.push(...bind(desired));
+            restore = desired;
+            state.set({ service: shortcuts, error: null });
+          } catch (error) {
+            try {
+              offs.push(...bind(restore));
+            } catch {
+              for (const off of offs.splice(0)) off();
+            }
+            state.set({ service: shortcuts, error: error instanceof Error ? error.message : String(error) });
+          }
+        }
+
+        const unsubscribe = subscribePresets(sync);
+        sync();
         return () => {
           active = false;
+          unsubscribe();
           for (const off of offs) off();
           state.set({ service: undefined, error: null });
         };
