@@ -4,7 +4,7 @@
 
 With several models available, switching takes a few steps: open the model list, find the model you want, then choose its reasoning effort. Switching back and forth means repeating those clicks.
 
-This plugin adds three presets to DeepSeek Harness (DSH): **Fast / Balanced / Deep**. Set up your usual model and reasoning combinations once, then apply them with a preset button or keyboard shortcut. It saves a few repeated steps. You can add further presets, up to five.
+This plugin adds three presets to DeepSeek Harness (DSH): **Fast / Balanced / Deep**. Set up your usual model and reasoning combinations once, then apply them with a preset button or keyboard shortcut. It saves a few repeated steps. You can add further presets, up to five. Every preset can be renamed and dragged into a new order.
 
 Each preset can use any provider and model in your current DSH catalog. Configure them however you like. During a conversation, only the current model appears in the footer; open it when you want to switch. After a successful selection, DSH also saves it as the default for subsequent new conversations.
 
@@ -26,7 +26,7 @@ Each preset can use any provider and model in your current DSH catalog. Configur
 
 ![Configuration form for choosing each preset's model provider, model, and reasoning effort](docs/screenshots/preset-settings.png)
 
-> Models in the screenshots are user-configured examples, not the plugin defaults or bundled models. Your available choices depend on the providers and accounts configured in DSH.
+> Models in the screenshots are user-configured examples, not the plugin defaults or bundled models. The configuration screenshot shows the original three presets, without the current name fields or drag handles; the limit of five presets and the rename and reorder features are current behavior. Your available choices depend on the providers and accounts configured in DSH.
 
 ## Installation
 
@@ -55,10 +55,12 @@ In DSH's **Plugins → Add plugin**, select the clone's **absolute local directo
 
 1. Open **Plugins → Installed plugins → Quick model pick**. In an empty conversation, you can also choose **Choose models** below the cards. In an existing conversation, click the current-model pill and choose **Manage presets**.
 2. Choose a model for each preset. Model options include the provider, so models with the same name remain distinguishable. Choose **Add preset** for another one, up to five. Every preset can be renamed. Drag the handle on the left to reorder it, or focus the handle and use the up and down arrow keys. Added presets can be removed; Fast, Balanced, and Deep stay.
-3. Select a reasoning effort supported by that model, then click **Save**. Additions and removals also take effect only after saving.
+3. Select a reasoning effort supported by that model, then click **Save**. Adding, removing, renaming, or reordering also takes effect only after saving. Closing the configuration before saving keeps the draft; the cards and shortcuts keep showing the saved configuration.
 4. Return to a conversation and apply a preset using its button or shortcut.
 
 Saving preset configuration and applying a preset are separate operations. After saving, choose a preset to change the current conversation's model selection.
+
+When a name is left empty, the original three presets keep Fast / Balanced / Deep, and added presets show a position name such as Preset 4.
 
 The initial configuration is listed below. Availability depends on your current model catalog.
 
@@ -79,15 +81,15 @@ These defaults do not install models or add providers. If a model or reasoning e
 | Linux desktop | `Ctrl+Alt+1` | `Ctrl+Alt+2` | `Ctrl+Alt+3` |
 | Linux Web | No default binding | No default binding | No default binding |
 
-On platforms that have a default binding, the fourth and fifth presets use the same modifiers with `4` and `5` (for example, `Ctrl+Alt+4` and `Ctrl+Alt+5` on Windows). Linux Web still has no default binding. Those shortcuts are not registered until the presets exist. Dragging a preset, or removing one in the middle, renumbers the shortcuts to match the current order, from 1 through 5. Screenshots show the default three presets. Search Keyboard shortcuts for `model preset`, including added presets.
+The 1 through 3 in the table refer to positions in the saved order. On platforms that have a default binding, the fourth and fifth presets use the same modifiers with `4` and `5` (for example, `Ctrl+Alt+4` and `Ctrl+Alt+5` on Windows). Linux Web still has no default binding. Those shortcuts are not registered until the presets exist. Dragging a preset, or removing one in the middle, renumbers the shortcuts to match the current order, from 1 through 5.
 
-To change the bindings, open **Settings → Keyboard shortcuts** and search for **model preset**. In the Chinese interface, search for **模型预设**.
+To change the bindings, open **Settings → Keyboard shortcuts** and search for **model preset**. In the Chinese interface, search for **模型预设**. A renamed preset is listed under its name and is still found with that search term. The screenshots show the default three presets and do not include the newer name fields or drag handles.
 
 Shortcuts work while typing in the composer and apply to the currently displayed conversation. When another main panel, such as Plugins, is open, they do not change a conversation in the background.
 
 ## Storage and availability
 
-- **Preset configuration** is stored in `localStorage` on the current device and application origin. It does not sync across devices or origins. Desktop, different browsers, and different Web addresses may have separate settings. Clearing this storage restores the initial presets.
+- **Preset configuration** is stored in `localStorage` on the current device and application origin. It does not sync across devices or origins. Desktop, different browsers, and different Web addresses may have separate settings. Clearing this storage restores the initial presets. Saved order and names are remembered too.
 - **Conversation model selection** is saved through DSH's selection operation. After a successful selection, DSH uses it as the default for subsequent new conversations. This is separate from the preset configurations stored locally by the plugin. Older saves that contain only the original three presets still load. The list format is written the next time you save.
 - Once a provider is explicitly saved, an offline provider or unavailable model / reasoning effort will not silently switch the preset to another provider. Check your DSH account and provider settings, or reconfigure the preset.
 - You can retry model catalog failures. Use **Retry selection** after a selection failure, or **Reload models** after a model list failure.
